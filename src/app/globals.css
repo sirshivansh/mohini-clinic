@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3f2ec;
+  --surface: #ffffff;
+  --ink: #111413;
+  --ink-border: rgba(17, 20, 19, 0.14);
+  --ivory: #faf9f5;
+  --botanical: #0e6b58;
+  --mint: #ddf3eb;
+  --vermilion: #d9532f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+}
+
+.bento-tile {
+  border: 1.5px solid var(--ink-border);
+  border-radius: 20px;
+}
+
+@media (min-width: 768px) {
+  .bento-tile {
+    border-radius: 24px;
+  }
+}
+
+.tactile-btn {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0px var(--ink);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--ink);
+}
+
+.devanagari-safe {
+  font-family: var(--font-devanagari), var(--font-jakarta), sans-serif;
+  line-height: 1.9;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}

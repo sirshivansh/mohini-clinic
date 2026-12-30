@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mohini Clinic — Dr. Sangita Mishra | Jaunpur</title>
+  <meta name="description"
+    content="Mohini Clinic by Dr. Sangita Mishra (B.A.M.S., C.C.H., C.G.O., D. Pharma) on Mirzapur Road, Ruhatta, Jaunpur. Women's health, child care, general & Ayurvedic medicine." />
+  <meta name="theme-color" content="#0B4F4A" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0B4F4A',
+            emeraldMid: '#126B63',
+            sageSoft: '#EAF4F2',
+            cream: '#FAF8F5',
+            creamBorder: '#E9E3D8',
+            terracotta: '#C96A3B',
+            ink: '#172322',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            serif: ['"Fraunces"', '"Noto Sans Devanagari"', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 35px -10px rgba(11, 79, 74, 0.10)',
+            card: '0 4px 20px -2px rgba(23, 35, 34, 0.06)',
+            dock: '0 12px 32px rgba(11, 79, 74, 0.24)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #172322;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(20, 125, 114, 0.20), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(201, 106, 59, 0.14), transparent 38%),
+        radial-gradient(circle at 75% 85%, rgba(11, 79, 74, 0.10), transparent 45%),
+        #FAF8F5;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .chip-active {
+      background-color: #0B4F4A !important;
+      color: #ffffff !important;
+      border-color: #0B4F4A !important;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.45);
+        opacity: 0.45;
+      }
+    }
+
+    .dot-pulse {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-emeraldDeep selection:text-white pb-28 md:pb-0">
+
+  <!-- TOP FLOATING NAVIGATION -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <nav
+      class="max-w-6xl mx-auto bg-white/85 backdrop-blur-xl border border-creamBorder/90 rounded-2xl px-3.5 sm:px-5 py-2.5 shadow-card flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="block font-serif font-bold text-base sm:text-lg leading-tight text-ink truncate"
+            data-en="Mohini Clinic" data-hi="मोहिनी क्लिनिक">Mohini Clinic</span>
+          <span class="block text-[11px] sm:text-xs text-slate-500 font-medium truncate"
+            data-en="Dr. Sangita Mishra • Jaunpur" data-hi="डा. संगीता मिश्रा • जौनपुर">Dr. Sangita Mishra •
+            Jaunpur</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#about" class="hover:text-emeraldDeep transition" data-en="Doctor" data-hi="डॉक्टर">Doctor</a>
+        <a href="#care" class="hover:text-emeraldDeep transition" data-en="Areas of Care"
+          data-hi="चिकित्सा सेवाएँ">Areas of Care</a>
+        <a href="#book" class="hover:text-emeraldDeep transition" data-en="Appointment"
+          data-hi="अपॉइंटमेंट">Appointment</a>
+        <a href="#location" class="hover:text-emeraldDeep transition" data-en="Location" data-hi="पता">Location</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Pill Toggle -->
+        <button id="langToggle" type="button" aria-label="Switch language"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sageSoft text-emeraldDeep border border-emeraldDeep/15 text-xs sm:text-sm font-bold hover:bg-emeraldDeep hover:text-white transition active:scale-95">
+          <span id="langLabel">हिंदी</span>
+        </button>
+
+        <!-- Desktop Call Button -->
+        <a href="tel:+919451162372"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldDeep text-white text-sm font-semibold hover:bg-emeraldMid transition shadow-sm active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          <span data-en="Call Clinic" data-hi="कॉल करें">Call Clinic</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="hero-mesh pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+        <!-- Live Smart Status Pill -->
+        <div id="statusBadge"
+          class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-creamBorder shadow-sm text-xs sm:text-sm font-semibold text-slate-700">
+          <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 dot-pulse shrink-0"></span>
+          <span id="statusText">Checking clinic hours...</span>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-terracotta"
+            data-en="Trusted Family Healthcare • Jaunpur" data-hi="जौनपुर में विश्वसनीय पारिवारिक चिकित्सा सेवा">
+            Trusted Family Healthcare • Jaunpur
+          </p>
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-bold text-ink leading-[1.12] tracking-tight"
+            data-en="Warm, Attentive Care for Women, Children & Families."
+            data-hi="महिलाओं, बच्चों और पूरे परिवार की संवेदनशील देखभाल।">
+            Warm, Attentive Care for Women, Children & Families.
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl"
+            data-en="Led by Dr. Sangita Mishra — blending modern clinical diagnosis with holistic Ayurvedic care at Mirzapur Road, Ruhatta, Jaunpur."
+            data-hi="डा. संगीता मिश्रा द्वारा संचालित — मिर्जापुर रोड, रूहट्टा, जौनपुर में आधुनिक चिकित्सा और आयुर्वेदिक पद्धति का संतुलित उपचार।">
+            Led by Dr. Sangita Mishra — blending modern clinical diagnosis with holistic Ayurvedic care at Mirzapur
+            Road, Ruhatta, Jaunpur.
+          </p>
+        </div>
+
+        <!-- Degree Badges -->
+        <div class="flex flex-wrap gap-2">
+          <span
+            class="px-3 py-1 rounded-lg bg-white border border-creamBorder text-xs font-bold text-emeraldDeep">B.A.M.S.
+            (Mumbai)</span>
+          <span
+            class="px-3 py-1 rounded-lg bg-white border border-creamBorder text-xs font-bold text-emeraldDeep">C.C.H.
+            (Mumbai)</span>
+          <span
+            class="px-3 py-1 rounded-lg bg-white border border-creamBorder text-xs font-bold text-emeraldDeep">C.G.O.
+            (Mumbai)</span>
+          <span class="px-3 py-1 rounded-lg bg-white border border-creamBorder text-xs font-bold text-emeraldDeep">D.
+            Pharma (Lucknow)</span>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 pt-1">
+          <a href="#book"
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emeraldDeep text-white font-bold text-sm sm:text-base hover:bg-emeraldMid transition shadow-soft active:scale-[0.98]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            <span data-en="Book OPD on WhatsApp" data-hi="व्हाट्सएप पर अपॉइंटमेंट बुक करें">Book OPD on WhatsApp</span>
+          </a>
+
+          <a href="tel:+919451162372"
+            class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-2xl bg-white border border-creamBorder text-ink font-bold text-sm sm:text-base hover:border-emeraldDeep/40 transition shadow-card active:scale-[0.98]">
+            <svg class="w-4 h-4 text-emeraldDeep" fill="none" stroke="currentColor" stroke-width="2.2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span data-en="Call Now" data-hi="कॉल करें">Call Now</span>
+          </a>
+
+          <a href="https://www.google.com/maps/place/Mohini+Clinic.+Dr.Sangita+Mishra/@25.7404924,82.6778284,17z/data=!4m6!3m5!1s0x39903bc774fdce39:0x66a9a14eaba59054!8m2!3d25.7404924!4d82.6778284!16s%2Fg%2F11f1vnx8c7"
+            target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-2xl bg-white border border-creamBorder text-ink font-bold text-sm sm:text-base hover:border-emeraldDeep/40 transition shadow-card active:scale-[0.98]">
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span data-en="Directions" data-hi="रास्ता देखें">Directions</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Bento Clinic Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-emeraldDeep text-white rounded-3xl p-6 sm:p-7 shadow-soft relative overflow-hidden">
+          <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+          <div
+            class="absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-terracotta/25 blur-2xl pointer-events-none">
+          </div>
+
+          <div class="relative space-y-5">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-teal-200 font-semibold" data-en="OPD Schedule"
+                  data-hi="ओपीडी समय-सारणी">OPD Schedule</p>
+                <h2 class="font-serif text-2xl font-bold mt-0.5" data-en="Clinic Timings" data-hi="क्लिनिक का समय">
+                  Clinic Timings</h2>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-white/12 border border-white/15 text-right shrink-0">
+                <div class="flex items-center gap-1 text-amber-300 text-xs font-bold">
+                  <span>★ 5.0</span>
+                </div>
+                <span class="block text-[10px] text-teal-100" data-en="Google Maps" data-hi="गूगल मैप्स">Google
+                  Maps</span>
+              </div>
+            </div>
+
+            <!-- Sessions -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between bg-white/10 border border-white/10 rounded-2xl px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-200 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs text-teal-100 font-medium" data-en="Morning OPD" data-hi="सुबह की ओपीडी">Morning
+                      OPD</p>
+                    <p class="font-bold text-sm sm:text-base" data-en="10:00 AM – 2:00 PM"
+                      data-hi="सुबह 10:00 – दोपहर 2:00">10:00 AM – 2:00 PM</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-teal-50"
+                  data-en="Mon – Sat" data-hi="सोम – शनि">Mon – Sat</span>
+              </div>
+
+              <div class="flex items-center justify-between bg-white/10 border border-white/10 rounded-2xl px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-teal-300/20 text-teal-100 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs text-teal-100 font-medium" data-en="Evening OPD" data-hi="शाम की ओपीडी">Evening
+                      OPD</p>
+                    <p class="font-bold text-sm sm:text-base" data-en="6:00 PM – 7:00 PM" data-hi="शाम 6:00 – 7:00">6:00
+                      PM – 7:00 PM</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-teal-50"
+                  data-en="Mon – Sat" data-hi="सोम – शनि">Mon – Sat</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-terracotta/25 border border-terracotta/40 text-xs sm:text-sm">
+                <span class="font-semibold text-orange-100" data-en="Weekly Off" data-hi="साप्ताहिक अवकाश">Weekly
+                  Off</span>
+                <span class="font-bold text-white" data-en="Sunday Closed" data-hi="रविवार बंद">Sunday Closed</span>
+              </div>
+            </div>
+
+            <!-- Phone & Location Quick Footer -->
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <div>
+                <p class="text-teal-200 text-[11px]" data-en="Clinic Helpline" data-hi="क्लिनिक हेल्पलाइन">Clinic
+                  Helpline</p>
+                <a href="tel:+919451162372" class="font-bold text-white hover:underline tracking-wide">+91 94511
+                  62372</a>
+              </div>
+              <a href="https://wa.me/919451162372?text=Namaste%20Doctor%2C%20I%20would%20like%20to%20inquire%20about%20OPD%20timings%20at%20Mohini%20Clinic."
+                target="_blank" rel="noopener"
+                class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs transition active:scale-95">
+                <span data-en="WhatsApp Us →" data-hi="व्हाट्सएप करें →">WhatsApp Us →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRUST HIGHLIGHTS STRIP (Horizontal swipe on mobile, 4-col on desktop) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-3 sm:-mt-5 mb-12 sm:mb-16">
+    <div class="flex md:grid md:grid-cols-4 gap-3 overflow-x-auto no-scrollbar pb-2">
+      <div
+        class="min-w-[215px] md:min-w-0 bg-white border border-creamBorder rounded-2xl p-4 shadow-card flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-sageSoft text-emeraldDeep flex items-center justify-center shrink-0 font-bold">
+          M</div>
+        <div>
+          <p class="font-bold text-sm text-ink" data-en="Mumbai & Lucknow Trained" data-hi="मुंबई एवं लखनऊ प्रशिक्षित">
+            Mumbai & Lucknow Trained</p>
+          <p class="text-xs text-slate-500" data-en="4 Medical Qualifications" data-hi="4 चिकित्सा उपाधियाँ">4 Medical
+            Qualifications</p>
+        </div>
+      </div>
+
+      <div
+        class="min-w-[215px] md:min-w-0 bg-white border border-creamBorder rounded-2xl p-4 shadow-card flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-orange-50 text-terracotta flex items-center justify-center shrink-0 font-bold">
+          ♀</div>
+        <div>
+          <p class="font-bold text-sm text-ink" data-en="Women-Friendly Care" data-hi="महिलाओं हेतु सुरक्षित परामर्श">
+            Women-Friendly Care</p>
+          <p class="text-xs text-slate-500" data-en="Private & Comfortable" data-hi="विश्वसनीय व गोपनीय देखभाल">Private
+            & Comfortable</p>
+        </div>
+      </div>
+
+      <div
+        class="min-w-[215px] md:min-w-0 bg-white border border-creamBorder rounded-2xl p-4 shadow-card flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-sageSoft text-emeraldDeep flex items-center justify-center shrink-0 font-bold">
+          🌿</div>
+        <div>
+          <p class="font-bold text-sm text-ink" data-en="Modern + Ayurvedic" data-hi="आधुनिक + आयुर्वेदिक">Modern +
+            Ayurvedic</p>
+          <p class="text-xs text-slate-500" data-en="Balanced Safe Treatment" data-hi="संतुलित और सुरक्षित उपचार">
+            Balanced Safe Treatment</p>
+        </div>
+      </div>
+
+      <div
+        class="min-w-[215px] md:min-w-0 bg-white border border-creamBorder rounded-2xl p-4 shadow-card flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 font-bold">
+          ✓</div>
+        <div>
+          <p class="font-bold text-sm text-ink" data-en="Easy Walk-in & Booking" data-hi="सीधे आना या बुकिंग आसान">Easy
+            Walk-in & Booking</p>
+          <p class="text-xs text-slate-500" data-en="Mirzapur Road, Ruhatta" data-hi="मिर्जापुर रोड, रूहट्टा">Mirzapur
+            Road, Ruhatta</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT DOCTOR SECTION -->
+  <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 reveal">
+    <div
+      class="bg-white border border-creamBorder rounded-3xl p-6 sm:p-10 shadow-card grid md:grid-cols-12 gap-8 items-center">
+      <!-- Doctor Photo Frame -->
+      <div class="md:col-span-4 flex flex-col items-center">
+        <div
+          class="relative w-52 h-52 sm:w-64 sm:h-64 rounded-3xl overflow-hidden bg-gradient-to-br from-sageSoft via-white to-orange-50 border-2 border-creamBorder shadow-soft">
+          <!-- Place Dr. Sangita Mishra's photo as "doctor.jpg" in the same folder -->
+          <img src="doctor.jpg" alt="Dr. Sangita Mishra" class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('docFallback').style.display='flex';" />
+
+          <!-- Fallback if doctor.jpg is not added yet -->
+          <div id="docFallback" style="display:none"
+            class="w-full h-full flex-col items-center justify-center p-6 text-center">
+            <div
+              class="w-20 h-20 rounded-2xl bg-emeraldDeep text-white font-serif font-bold text-3xl flex items-center justify-center shadow-md mb-3">
+              SM</div>
+            <p class="font-serif font-bold text-emeraldDeep text-lg">Dr. Sangita Mishra</p>
+            <p class="text-xs text-slate-500 mt-1">B.A.M.S. • C.C.H. • C.G.O.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio & Credentials -->
+      <div class="md:col-span-8 space-y-4">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta"
+          data-en="Meet Your Doctor" data-hi="आपकी चिकित्सक">Meet Your Doctor</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink" data-en="Dr. Sangita Mishra"
+          data-hi="डा. संगीता मिश्रा">Dr. Sangita Mishra</h2>
+        <p class="text-slate-600 text-base leading-relaxed"
+          data-en="Trained in Mumbai and Lucknow across Ayurvedic medicine, gynecology & obstetrics, child health, and pharmacy, Dr. Sangita Mishra is dedicated to unhurried, ethical consultations. At Mohini Clinic, every patient is heard carefully and guided with clear, affordable treatment plans."
+          data-hi="मुंबई और लखनऊ से आयुर्वेद चिकित्सा, स्त्री रोग एवं प्रसूति, बाल स्वास्थ्य और फार्मेसी में प्रशिक्षित डा. संगीता मिश्रा संवेदनशील और नैतिक चिकित्सा के लिए जानी जाती हैं। मोहिनी क्लिनिक में हर मरीज की बात ध्यान से सुनकर सटीक और सरल उपचार दिया जाता है।">
+          Trained in Mumbai and Lucknow across Ayurvedic medicine, gynecology & obstetrics, child health, and pharmacy,
+          Dr. Sangita Mishra is dedicated to unhurried, ethical consultations. At Mohini Clinic, every patient is heard
+          carefully and guided with clear, affordable treatment plans.
+        </p>
+
+        <!-- Credential Explanation Grid -->
+        <div class="grid sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-2xl bg-cream border border-creamBorder">
+            <p class="font-bold text-sm text-emeraldDeep">B.A.M.S. (Mumbai)</p>
+            <p class="text-xs text-slate-600 mt-0.5" data-en="Bachelor of Ayurvedic Medicine & Surgery"
+              data-hi="आयुर्वेद चिकित्सा एवं शल्य चिकित्सा स्नातक">Bachelor of Ayurvedic Medicine & Surgery</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cream border border-creamBorder">
+            <p class="font-bold text-sm text-emeraldDeep">C.G.O. (Mumbai)</p>
+            <p class="text-xs text-slate-600 mt-0.5" data-en="Certificate in Gynecology & Obstetrics"
+              data-hi="स्त्री रोग एवं प्रसूति विशेषज्ञता प्रमाणपत्र">Certificate in Gynecology & Obstetrics</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cream border border-creamBorder">
+            <p class="font-bold text-sm text-emeraldDeep">C.C.H. (Mumbai)</p>
+            <p class="text-xs text-slate-600 mt-0.5" data-en="Certificate in Child Health & Pediatrics"
+              data-hi="बाल स्वास्थ्य एवं शिशु रोग प्रमाणपत्र">Certificate in Child Health & Pediatrics</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cream border border-creamBorder">
+            <p class="font-bold text-sm text-emeraldDeep">D. Pharma (Lucknow)</p>
+            <p class="text-xs text-slate-600 mt-0.5" data-en="Diploma in Pharmacy & Safe Medication"
+              data-hi="फार्मेसी डिप्लोमा एवं सुरक्षित दवा मार्गदर्शन">Diploma in Pharmacy & Safe Medication</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS OF CARE (BENTO GRID) -->
+  <section id="care" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta" data-en="Specialized Services"
+          data-hi="प्रमुख चिकित्सा सेवाएँ">Specialized Services</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1" data-en="Areas of Care"
+          data-hi="उपचार एवं परामर्श क्षेत्र">Areas of Care</h2>
+      </div>
+      <p class="text-sm text-slate-500 max-w-md"
+        data-en="Comprehensive primary, maternal, pediatric, and Ayurvedic care under one roof."
+        data-hi="एक ही स्थान पर महिला, बाल, सामान्य और आयुर्वेदिक चिकित्सा परामर्श।">
+        Comprehensive primary, maternal, pediatric, and Ayurvedic care under one roof.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Card 1 -->
+      <div
+        class="group bg-white border border-creamBorder rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sageSoft text-emeraldDeep">C.G.O.</span>
+          </div>
+          <h3 class="font-bold text-lg text-ink mb-2" data-en="Women's Health & Gynecology"
+            data-hi="महिला स्वास्थ्य एवं स्त्री रोग">Women's Health & Gynecology</h3>
+          <p class="text-sm text-slate-600 leading-relaxed"
+            data-en="Menstrual concerns, hormonal balance, pregnancy guidance, weakness, and routine women's check-ups."
+            data-hi="मासिक धर्म की समस्याएं, हार्मोन संतुलन, गर्भावस्था मार्गदर्शन और महिलाओं के नियमित स्वास्थ्य परीक्षण।">
+            Menstrual concerns, hormonal balance, pregnancy guidance, weakness, and routine women's check-ups.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-creamBorder/70">
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="Periods / PCOD"
+            data-hi="मासिक धर्म">Periods / PCOD</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="Maternal Care"
+            data-hi="मातृत्व देखभाल">Maternal Care</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div
+        class="group bg-white border border-creamBorder rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sageSoft text-emeraldDeep">C.C.H.</span>
+          </div>
+          <h3 class="font-bold text-lg text-ink mb-2" data-en="Child Health & Pediatrics"
+            data-hi="बाल स्वास्थ्य एवं शिशु रोग">Child Health & Pediatrics</h3>
+          <p class="text-sm text-slate-600 leading-relaxed"
+            data-en="Seasonal fever, cough, cold, stomach infections, nutrition advice, and growth monitoring for children."
+            data-hi="बच्चों का बुखार, सर्दी-खांसी, पेट का संक्रमण, पोषण सलाह और शारीरिक विकास की देखभाल।">
+            Seasonal fever, cough, cold, stomach infections, nutrition advice, and growth monitoring for children.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-creamBorder/70">
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="Fever & Cold"
+            data-hi="बुखार व जुकाम">Fever & Cold</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="Child Nutrition"
+            data-hi="बाल पोषण">Child Nutrition</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div
+        class="group bg-white border border-creamBorder rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sageSoft text-emeraldDeep">D. Pharma</span>
+          </div>
+          <h3 class="font-bold text-lg text-ink mb-2" data-en="General & Family Medicine"
+            data-hi="सामान्य एवं पारिवारिक उपचार">General & Family Medicine</h3>
+          <p class="text-sm text-slate-600 leading-relaxed"
+            data-en="Everyday illnesses, viral fever, BP, blood sugar monitoring, allergies, and safe medication guidance."
+            data-hi="वायरल बुखार, ब्लड प्रेशर, शुगर जांच, एलर्जी, कमजोरी और हर उम्र के मरीजों का प्राथमिक उपचार।">
+            Everyday illnesses, viral fever, BP, blood sugar monitoring, allergies, and safe medication guidance.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-creamBorder/70">
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="BP & Sugar"
+            data-hi="बीपी व शुगर">BP & Sugar</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium"
+            data-en="Seasonal Illness" data-hi="मौसमी बीमारी">Seasonal Illness</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div
+        class="group bg-white border border-creamBorder rounded-3xl p-6 shadow-card hover:shadow-soft hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emeraldDeep flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9zm0 0c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9zm0 0V3m0 0c2.5 2.5 4 5.5 4 9m-4-9C9.5 5.5 8 8.5 8 12" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sageSoft text-emeraldDeep">B.A.M.S.</span>
+          </div>
+          <h3 class="font-bold text-lg text-ink mb-2" data-en="Holistic & Ayurvedic Care"
+            data-hi="आयुर्वेदिक एवं समग्र चिकित्सा">Holistic & Ayurvedic Care</h3>
+          <p class="text-sm text-slate-600 leading-relaxed"
+            data-en="Root-cause Ayurvedic management for digestion, joint pain, skin issues, immunity, and lifestyle health."
+            data-hi="पाचन, जोड़ों के दर्द, त्वचा रोग, रोग प्रतिरोधक क्षमता और दीर्घकालिक स्वास्थ्य के लिए आयुर्वेदिक उपचार।">
+            Root-cause Ayurvedic management for digestion, joint pain, skin issues, immunity, and lifestyle health.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-creamBorder/70">
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="Digestion"
+            data-hi="पाचन व गैस">Digestion</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-lg bg-cream text-slate-600 font-medium" data-en="Joint & Skin"
+            data-hi="जोड़ व त्वचा">Joint & Skin</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMART WHATSAPP APPOINTMENT SECTION -->
+  <section id="book" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 reveal">
+    <div class="bg-white border border-creamBorder rounded-3xl shadow-soft overflow-hidden grid lg:grid-cols-12">
+
+      <!-- Left Info Panel -->
+      <div class="lg:col-span-5 bg-emeraldDeep text-white p-6 sm:p-9 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide text-teal-100"
+            data-en="Zero Waiting Hassle" data-hi="आसान और तेज़ बुकिंग">Zero Waiting Hassle</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight"
+            data-en="Request Your OPD Slot on WhatsApp" data-hi="व्हाट्सएप पर अपना ओपीडी स्लॉट बुक करें">
+            Request Your OPD Slot on WhatsApp
+          </h2>
+          <p class="text-teal-100 text-sm sm:text-base leading-relaxed"
+            data-en="Fill this quick 30-second form. Your appointment details will open directly in WhatsApp ready to send to Mohini Clinic (+91 94511 62372)."
+            data-hi="यह छोटा सा फॉर्म भरें। आपकी पूरी जानकारी सीधे मोहिनी क्लिनिक (+91 94511 62372) के व्हाट्सएप पर तैयार खुल जाएगी — बस Send दबाएं।">
+            Fill this quick 30-second form. Your appointment details will open directly in WhatsApp ready to send to
+            Mohini Clinic (+91 94511 62372).
+          </p>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div class="flex items-start gap-3">
+            <span
+              class="w-6 h-6 rounded-full bg-emerald-400/25 text-emerald-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+            <p class="text-teal-50" data-en="Choose your date & Morning/Evening session"
+              data-hi="अपनी तारीख और सुबह/शाम का समय चुनें">Choose your date & Morning/Evening session</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span
+              class="w-6 h-6 rounded-full bg-emerald-400/25 text-emerald-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+            <p class="text-teal-50" data-en="Tap common symptoms or add brief notes"
+              data-hi="सामान्य लक्षण चुनें या संक्षिप्त विवरण लिखें">Tap common symptoms or add brief notes</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span
+              class="w-6 h-6 rounded-full bg-emerald-400/25 text-emerald-200 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+            <p class="text-teal-50" data-en="Get your booking reference & send on WhatsApp"
+              data-hi="बुकिंग नंबर पाएं और व्हाट्सएप पर भेजें">Get your booking reference & send on WhatsApp</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <form id="bookingForm" class="lg:col-span-7 p-6 sm:p-9 space-y-5">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+              data-en="Patient Name *" data-hi="मरीज का नाम *">Patient Name *</label>
+            <input id="pName" type="text" required data-ph-en="e.g., Sunita Devi" data-ph-hi="उदा. सुनीता देवी"
+              placeholder="e.g., Sunita Devi"
+              class="w-full px-4 py-3 rounded-xl bg-cream border border-creamBorder text-sm font-medium focus:outline-none focus:border-emeraldDeep focus:bg-white transition" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label for="pPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                data-en="Phone Number *" data-hi="मोबाइल नंबर *">Phone Number *</label>
+              <input id="pPhone" type="tel" required inputmode="numeric" maxlength="13" data-ph-en="98765 43210"
+                data-ph-hi="98765 43210" placeholder="98765 43210"
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-creamBorder text-sm font-medium focus:outline-none focus:border-emeraldDeep focus:bg-white transition" />
+            </div>
+            <div>
+              <label for="pAge" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                data-en="Age" data-hi="उम्र">Age</label>
+              <input id="pAge" type="number" min="0" max="120" inputmode="numeric" placeholder="28"
+                class="w-full px-3 py-3 rounded-xl bg-cream border border-creamBorder text-sm font-medium focus:outline-none focus:border-emeraldDeep focus:bg-white transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Date Picker -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+            data-en="Preferred Date *" data-hi="पसंदीदा तारीख *">Preferred Date *</label>
+          <div class="grid grid-cols-3 gap-2 mb-2.5">
+            <button type="button" id="btnToday"
+              class="date-quick px-3 py-2.5 rounded-xl border border-creamBorder bg-cream text-xs sm:text-sm font-bold text-slate-700 hover:border-emeraldDeep transition"
+              data-en="Today" data-hi="आज">Today</button>
+            <button type="button" id="btnTomorrow"
+              class="date-quick px-3 py-2.5 rounded-xl border border-creamBorder bg-cream text-xs sm:text-sm font-bold text-slate-700 hover:border-emeraldDeep transition"
+              data-en="Tomorrow" data-hi="कल">Tomorrow</button>
+            <input id="pDate" type="date" required
+              class="px-2.5 py-2 rounded-xl border border-creamBorder bg-cream text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-emeraldDeep focus:bg-white transition" />
+          </div>
+          <p id="sundayAlert"
+            class="hidden text-xs font-semibold text-terracotta bg-orange-50 border border-orange-200 rounded-xl px-3 py-2">
+          </p>
+        </div>
+
+        <!-- Session Selector Cards -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+            data-en="Select OPD Session *" data-hi="ओपीडी का समय चुनें *">Select OPD Session *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="session" value="Morning (10:00 AM – 2:00 PM)" checked class="peer sr-only" />
+              <div
+                class="p-3.5 rounded-2xl border-2 border-creamBorder bg-cream peer-checked:border-emeraldDeep peer-checked:bg-sageSoft/70 transition">
+                <p class="font-bold text-sm text-ink" data-en="Morning OPD" data-hi="सुबह की ओपीडी">Morning OPD</p>
+                <p class="text-xs text-slate-600 mt-0.5" data-en="10:00 AM – 2:00 PM" data-hi="सुबह 10:00 – 2:00">10:00
+                  AM – 2:00 PM</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="session" value="Evening (6:00 PM – 7:00 PM)" class="peer sr-only" />
+              <div
+                class="p-3.5 rounded-2xl border-2 border-creamBorder bg-cream peer-checked:border-emeraldDeep peer-checked:bg-sageSoft/70 transition">
+                <p class="font-bold text-sm text-ink" data-en="Evening OPD" data-hi="शाम की ओपीडी">Evening OPD</p>
+                <p class="text-xs text-slate-600 mt-0.5" data-en="6:00 PM – 7:00 PM" data-hi="शाम 6:00 – 7:00">6:00 PM –
+                  7:00 PM</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tap-to-select Visit Reason Chips -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2"
+            data-en="Reason for Visit (Tap to select)" data-hi="परामर्श का कारण (चुनें)">Reason for Visit (Tap to
+            select)</label>
+          <div id="reasonChips" class="flex flex-wrap gap-2">
+            <button type="button" data-val="General Checkup / Fever"
+              class="reason-chip chip-active px-3 py-1.5 rounded-full border border-creamBorder bg-cream text-xs font-semibold text-slate-700 transition"
+              data-en="General / Fever" data-hi="सामान्य / बुखार">General / Fever</button>
+            <button type="button" data-val="Women's Health / Gynecology"
+              class="reason-chip px-3 py-1.5 rounded-full border border-creamBorder bg-cream text-xs font-semibold text-slate-700 transition"
+              data-en="Women's Health" data-hi="महिला स्वास्थ्य">Women's Health</button>
+            <button type="button" data-val="Child Health / Pediatrics"
+              class="reason-chip px-3 py-1.5 rounded-full border border-creamBorder bg-cream text-xs font-semibold text-slate-700 transition"
+              data-en="Child Health" data-hi="बाल स्वास्थ्य">Child Health</button>
+            <button type="button" data-val="Ayurvedic / Digestion / Joint Care"
+              class="reason-chip px-3 py-1.5 rounded-full border border-creamBorder bg-cream text-xs font-semibold text-slate-700 transition"
+              data-en="Ayurvedic Care" data-hi="आयुर्वेदिक उपचार">Ayurvedic Care</button>
+            <button type="button" data-val="BP / Sugar Check"
+              class="reason-chip px-3 py-1.5 rounded-full border border-creamBorder bg-cream text-xs font-semibold text-slate-700 transition"
+              data-en="BP / Sugar" data-hi="बीपी / शुगर">BP / Sugar</button>
+            <button type="button" data-val="Follow-up Visit"
+              class="reason-chip px-3 py-1.5 rounded-full border border-creamBorder bg-cream text-xs font-semibold text-slate-700 transition"
+              data-en="Follow-up" data-hi="फॉलो-अप">Follow-up</button>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div>
+          <label for="pNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+            data-en="Symptoms / Notes (Optional)" data-hi="लक्षण या विवरण (वैकल्पिक)">Symptoms / Notes
+            (Optional)</label>
+          <textarea id="pNotes" rows="2" data-ph-en="Briefly mention symptoms or how many days..."
+            data-ph-hi="लक्षण या कितने दिनों से परेशानी है, संक्षेप में लिखें..."
+            placeholder="Briefly mention symptoms or how many days..."
+            class="w-full px-4 py-3 rounded-xl bg-cream border border-creamBorder text-sm font-medium focus:outline-none focus:border-emeraldDeep focus:bg-white transition resize-none"></textarea>
+        </div>
+
+        <!-- Confirmation Banner (hidden until submit) -->
+        <div id="confirmBox"
+          class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 space-y-1">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+          class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-soft transition active:scale-[0.99] flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12.031 2C6.504 2 2.008 6.494 2.006 12.021c0 1.766.461 3.49 1.337 5.008L2 22l5.107-1.339a9.975 9.975 0 004.922 1.258h.004c5.525 0 10.022-4.496 10.024-10.023C22.058 6.495 17.559 2 12.031 2zm5.847 14.23c-.248.698-1.44 1.334-2.01 1.419-.513.077-1.179.109-1.903-.12-.44-.139-1.003-.326-1.727-.638-3.038-1.312-5.022-4.374-5.174-4.576-.151-.202-1.236-1.644-1.236-3.136 0-1.491.782-2.225 1.06-2.528.278-.303.606-.379.808-.379.202 0 .404.002.581.011.186.009.436-.071.682.52.253.607.859 2.099.935 2.251.076.152.126.329.025.531-.101.202-.151.328-.303.505-.151.177-.318.395-.455.531-.151.151-.309.315-.133.618.177.303.786 1.296 1.687 2.1 1.159 1.033 2.136 1.353 2.439 1.505.303.151.48.126.657-.076.177-.202.758-.885.96-1.188.202-.303.404-.253.682-.152.278.101 1.768.834 2.071.985.303.152.505.228.581.354.075.126.075.733-.173 1.431z" />
+          </svg>
+          <span data-en="Send Booking Request on WhatsApp" data-hi="व्हाट्सएप पर बुकिंग रिक्वेस्ट भेजें">Send Booking
+            Request on WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LOCATION & MAP SECTION -->
+  <section id="location" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 reveal">
+    <div class="bg-white border border-creamBorder rounded-3xl overflow-hidden shadow-card grid lg:grid-cols-12">
+      <div class="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta" data-en="Easy to Reach"
+            data-hi="क्लिनिक तक पहुँचें">Easy to Reach</span>
+          <h2 class="font-serif text-3xl font-bold text-ink" data-en="Visit Mohini Clinic" data-hi="क्लिनिक का पता">
+            Visit Mohini Clinic</h2>
+
+          <div class="p-4 rounded-2xl bg-cream border border-creamBorder space-y-2">
+            <p id="clinicAddress" class="text-sm sm:text-base font-medium text-slate-700 leading-relaxed"
+              data-en="Mirzapur Road (Jaunpur–Bhadohi Rd), Ruhatta / Parmanatpur, Olandganj, Jaunpur, Uttar Pradesh 222002"
+              data-hi="मिर्जापुर रोड (जौनपुर–भदोही रोड), रूहट्टा / परमानतपुर, ओलंदगंज, जौनपुर, उत्तर प्रदेश 222002">
+              Mirzapur Road (Jaunpur–Bhadohi Rd), Ruhatta / Parmanatpur, Olandganj, Jaunpur, Uttar Pradesh 222002
+            </p>
+            <button id="copyAddrBtn" type="button"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-emeraldDeep hover:underline">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+              </svg>
+              <span id="copyAddrText" data-en="Copy Address" data-hi="पता कॉपी करें">Copy Address</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 text-sm">
+            <span class="font-bold text-slate-500" data-en="Phone:" data-hi="फ़ोन:">Phone:</span>
+            <a href="tel:+919451162372" class="font-bold text-emeraldDeep hover:underline text-base">+91 94511 62372</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <a href="https://www.google.com/maps/place/Mohini+Clinic.+Dr.Sangita+Mishra/@25.7404924,82.6778284,17z/data=!4m6!3m5!1s0x39903bc774fdce39:0x66a9a14eaba59054!8m2!3d25.7404924!4d82.6778284!16s%2Fg%2F11f1vnx8c7"
+            target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold text-sm transition">
+            <span data-en="Google Maps" data-hi="गूगल मैप्स">Google Maps</span>
+          </a>
+          <a href="tel:+919451162372"
+            class="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-sageSoft hover:bg-emeraldDeep/15 text-emeraldDeep font-bold text-sm transition">
+            <span data-en="Call Clinic" data-hi="कॉल करें">Call Clinic</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 min-h-[300px] lg:min-h-[380px] bg-slate-100">
+        <iframe title="Mohini Clinic Google Map"
+          src="https://maps.google.com/maps?q=25.7404924,82.6778284&z=16&output=embed"
+          class="w-full h-full min-h-[300px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 reveal">
+    <div class="text-center mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-terracotta" data-en="Patient Help"
+        data-hi="मरीजों के सामान्य सवाल">Patient Help</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1" data-en="Frequently Asked Questions"
+        data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="group bg-white border border-creamBorder rounded-2xl px-5 py-4 shadow-card">
+        <summary
+          class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-ink list-none">
+          <span data-en="Can I visit without prior appointment?"
+            data-hi="क्या बिना पहले अपॉइंटमेंट लिए क्लिनिक आ सकते हैं?">Can I visit without prior appointment?</span>
+          <svg class="faq-chevron w-5 h-5 text-emeraldDeep transition-transform duration-200 shrink-0 ml-3" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </summary>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed"
+          data-en="Yes, walk-in patients are welcome during OPD hours (Morning 10:00 AM–2:00 PM and Evening 6:00 PM–7:00 PM). Sending a quick WhatsApp message beforehand helps confirm availability."
+          data-hi="हाँ, ओपीडी समय (सुबह 10:00–2:00 और शाम 6:00–7:00) में आप सीधे आ सकते हैं। पहले व्हाट्सएप या कॉल कर लेने से समय की पुष्टि आसानी से हो जाती है।">
+          Yes, walk-in patients are welcome during OPD hours (Morning 10:00 AM–2:00 PM and Evening 6:00 PM–7:00 PM).
+          Sending a quick WhatsApp message beforehand helps confirm availability.
+        </p>
+      </details>
+
+      <details class="group bg-white border border-creamBorder rounded-2xl px-5 py-4 shadow-card">
+        <summary
+          class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-ink list-none">
+          <span data-en="Is the clinic open on Sundays?" data-hi="क्या रविवार को क्लिनिक खुला रहता है?">Is the clinic
+            open on Sundays?</span>
+          <svg class="faq-chevron w-5 h-5 text-emeraldDeep transition-transform duration-200 shrink-0 ml-3" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </summary>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed"
+          data-en="Sunday is the weekly off. Regular OPD runs Monday to Saturday. Please call +91 94511 62372 before visiting on public holidays."
+          data-hi="रविवार को साप्ताहिक अवकाश रहता है। क्लिनिक सोमवार से शनिवार तक खुलता है। किसी त्योहार या अवकाश के दिन आने से पहले +91 94511 62372 पर कॉल कर लें।">
+          Sunday is the weekly off. Regular OPD runs Monday to Saturday. Please call +91 94511 62372 before visiting on
+          public holidays.
+        </p>
+      </details>
+
+      <details class="group bg-white border border-creamBorder rounded-2xl px-5 py-4 shadow-card">
+        <summary
+          class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-ink list-none">
+          <span data-en="What should I bring for my consultation?" data-hi="दिखाने आते समय क्या साथ लाना चाहिए?">What
+            should I bring for my consultation?</span>
+          <svg class="faq-chevron w-5 h-5 text-emeraldDeep transition-transform duration-200 shrink-0 ml-3" fill="none"
+            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </summary>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed"
+          data-en="Bring any previous prescriptions, recent blood/ultrasound reports, and a list of medicines currently being taken so Dr. Sangita Mishra can evaluate your full history."
+          data-hi="कृपया अपने पुराने पर्चे, हाल की जांच रिपोर्ट और वर्तमान में चल रही दवाओं की जानकारी साथ लाएं ताकि डा. संगीता मिश्रा सही सलाह दे सकें।">
+          Bring any previous prescriptions, recent blood/ultrasound reports, and a list of medicines currently being
+          taken so Dr. Sangita Mishra can evaluate your full history.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-slate-300 mt-8">
+    <div
+      class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-lg font-bold text-white" data-en="Mohini Clinic • Dr. Sangita Mishra"
+          data-hi="मोहिनी क्लिनिक • डा. संगीता मिश्रा">Mohini Clinic • Dr. Sangita Mishra</p>
+        <p class="text-xs text-slate-400 mt-1" data-en="Mirzapur Road, Ruhatta, Olandganj, Jaunpur, UP 222002"
+          data-hi="मिर्जापुर रोड, रूहट्टा, ओलंदगंज, जौनपुर, उत्तर प्रदेश 222002">Mirzapur Road, Ruhatta, Olandganj,
+          Jaunpur, UP 222002</p>
+      </div>
+      <p class="text-xs text-slate-400" data-en="© 2026 Mohini Clinic. Caring for Jaunpur families."
+        data-hi="© 2026 मोहिनी क्लिनिक। जौनपुर के परिवारों की सेवा में।">
+        © 2026 Mohini Clinic. Caring for Jaunpur families.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MOBILE FLOATING GLASS DOCK (Never overlaps content due to pb-28) -->
+  <div class="md:hidden fixed bottom-3 inset-x-3 z-50">
+    <div
+      class="bg-ink/95 backdrop-blur-xl text-white rounded-2xl p-2 shadow-dock border border-white/10 grid grid-cols-4 gap-1.5">
+      <a href="tel:+919451162372"
+        class="flex flex-col items-center justify-center py-2 rounded-xl hover:bg-white/10 active:scale-95 transition">
+        <svg class="w-4 h-4 text-teal-300 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <span class="text-[11px] font-semibold" data-en="Call" data-hi="कॉल">Call</span>
+      </a>
+
+      <a href="https://wa.me/919451162372" target="_blank" rel="noopener"
+        class="flex flex-col items-center justify-center py-2 rounded-xl hover:bg-white/10 active:scale-95 transition">
+        <svg class="w-4 h-4 text-emerald-400 mb-0.5" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M12.031 2C6.504 2 2.008 6.494 2.006 12.021c0 1.766.461 3.49 1.337 5.008L2 22l5.107-1.339a9.975 9.975 0 004.922 1.258h.004c5.525 0 10.022-4.496 10.024-10.023C22.058 6.495 17.559 2 12.031 2z" />
+        </svg>
+        <span class="text-[11px] font-semibold" data-en="WhatsApp" data-hi="व्हाट्सएप">WhatsApp</span>
+      </a>
+
+      <a href="#book"
+        class="flex flex-col items-center justify-center py-2 rounded-xl bg-emeraldMid text-white active:scale-95 transition">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25" />
+        </svg>
+        <span class="text-[11px] font-bold" data-en="Book" data-hi="बुक करें">Book</span>
+      </a>
+
+      <a href="https://www.google.com/maps/place/Mohini+Clinic.+Dr.Sangita+Mishra/@25.7404924,82.6778284,17z/data=!4m6!3m5!1s0x39903bc774fdce39:0x66a9a14eaba59054!8m2!3d25.7404924!4d82.6778284!16s%2Fg%2F11f1vnx8c7"
+        target="_blank" rel="noopener"
+        class="flex flex-col items-center justify-center py-2 rounded-xl hover:bg-white/10 active:scale-95 transition">
+        <svg class="w-4 h-4 text-orange-300 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+        </svg>
+        <span class="text-[11px] font-semibold" data-en="Map" data-hi="रास्ता">Map</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CLINIC_WHATSAPP = '919451162372';
+      let currentLang = 'en';
+      let selectedReason = 'General Checkup / Fever';
+
+      // Safe localStorage wrapper
+      function getStoredLang() {
+        try { return localStorage.getItem('mohini_lang') || 'en'; } catch (e) { return 'en'; }
+      }
+      function setStoredLang(l) {
+        try { localStorage.setItem('mohini_lang', l); } catch (e) { }
+      }
+
+      // Live IST Open/Closed Smart Status
+      function getISTNow() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        const hour = parseInt(map.hour, 10) % 24;
+        const minute = parseInt(map.minute, 10);
+        return { day: map.weekday, mins: hour * 60 + minute };
+      }
+
+      function updateLiveStatus() {
+        const { day, mins } = getISTNow();
+        const dot = document.getElementById('statusDot');
+        const txt = document.getElementById('statusText');
+
+        const morningStart = 10 * 60; // 10:00
+        const morningEnd = 14 * 60;   // 14:00
+        const eveningStart = 18 * 60; // 18:00
+        const eveningEnd = 19 * 60;   // 19:00
+
+        let isOpen = false;
+        let enMsg = '';
+        let hiMsg = '';
+
+        if (day === 'Sun') {
+          enMsg = 'Sunday Off • Opens Monday at 10:00 AM';
+          hiMsg = 'रविवार बंद • सोमवार सुबह 10:00 बजे खुलेगा';
+        } else if (mins >= morningStart && mins < morningEnd) {
+          isOpen = true;
+          const left = morningEnd - mins;
+          const h = Math.floor(left / 60), m = left % 60;
+          const leftEn = h > 0 ? `${h}h ${m}m` : `${m}m`;
+          const leftHi = h > 0 ? `${h} घंटे ${m} मिनट` : `${m} मिनट`;
+          enMsg = `Open Now • Morning OPD closes in ${leftEn}`;
+          hiMsg = `अभी खुला है • सुबह की ओपीडी ${leftHi} में बंद होगी`;
+        } else if (mins >= eveningStart && mins < eveningEnd) {
+          isOpen = true;
+          const left = eveningEnd - mins;
+          enMsg = `Open Now • Evening OPD closes in ${left}m`;
+          hiMsg = `अभी खुला है • शाम की ओपीडी ${left} मिनट में बंद होगी`;
+        } else if (mins < morningStart) {
+          enMsg = 'Closed Now • Opens today at 10:00 AM';
+          hiMsg = 'अभी बंद है • आज सुबह 10:00 बजे खुलेगा';
+        } else if (mins >= morningEnd && mins < eveningStart) {
+          enMsg = 'Midday Break • Evening OPD at 6:00 PM';
+          hiMsg = 'दोपहर का अवकाश • शाम 6:00 बजे फिर खुलेगा';
+        } else {
+          if (day === 'Sat') {
+            enMsg = 'Closed • Opens Monday at 10:00 AM';
+            hiMsg = 'अभी बंद है • सोमवार सुबह 10:00 बजे खुलेगा';
+          } else {
+            enMsg = 'Closed • Opens tomorrow at 10:00 AM';
+            hiMsg = 'अभी बंद है • कल सुबह 10:00 बजे खुलेगा';
+          }
+        }
+
+        dot.className = isOpen
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-500 dot-pulse shrink-0'
+          : 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+        txt.textContent = currentLang === 'en' ? enMsg : hiMsg;
+      }
+
+      // Language Switcher
+      function applyLanguage(lang) {
+        currentLang = lang;
+        setStoredLang(lang);
+        document.documentElement.lang = lang;
+        document.getElementById('langLabel').textContent = lang === 'en' ? 'हिंदी' : 'English';
+
+        document.querySelectorAll('[data-en][data-hi]').forEach(el => {
+          el.textContent = el.getAttribute(`data-${lang}`);
+        });
+
+        document.querySelectorAll('[data-ph-en][data-ph-hi]').forEach(el => {
+          el.placeholder = el.getAttribute(`data-ph-${lang}`);
+        });
+
+        updateLiveStatus();
+        checkSundayWarning();
+      }
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+      });
+
+      // Date helpers (Today / Tomorrow + Sunday Warning)
+      const dateInput = document.getElementById('pDate');
+      const btnToday = document.getElementById('btnToday');
+      const btnTomorrow = document.getElementById('btnTomorrow');
+      const sundayAlert = document.getElementById('sundayAlert');
+
+      function formatDateISO(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function setDateOffset(offsetDays, activeBtn) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        dateInput.value = formatDateISO(d);
+        [btnToday, btnTomorrow].forEach(b => b.classList.remove('chip-active'));
+        if (activeBtn) activeBtn.classList.add('chip-active');
+        checkSundayWarning();
+      }
+
+      function checkSundayWarning() {
+        if (!dateInput.value) return;
+        const [y, m, d] = dateInput.value.split('-').map(Number);
+        const picked = new Date(y, m - 1, d);
+        if (picked.getDay() === 0) {
+          sundayAlert.classList.remove('hidden');
+          sundayAlert.textContent = currentLang === 'en'
+            ? 'Note: Sunday is weekly off at Mohini Clinic. Please select Monday–Saturday or call ahead.'
+            : 'ध्यान दें: रविवार को मोहिनी क्लिनिक बंद रहता है। कृपया सोमवार से शनिवार की तारीख चुनें।';
+        } else {
+          sundayAlert.classList.add('hidden');
+        }
+      }
+
+      const todayISO = formatDateISO(new Date());
+      dateInput.min = todayISO;
+      setDateOffset(0, btnToday);
+
+      btnToday.addEventListener('click', () => setDateOffset(0, btnToday));
+      btnTomorrow.addEventListener('click', () => setDateOffset(1, btnTomorrow));
+      dateInput.addEventListener('change', () => {
+        [btnToday, btnTomorrow].forEach(b => b.classList.remove('chip-active'));
+        checkSundayWarning();
+      });
+
+      // Reason Chips
+      document.querySelectorAll('.reason-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.reason-chip').forEach(c => c.classList.remove('chip-active'));
+          chip.classList.add('chip-active');
+          selectedReason = chip.getAttribute('data-val');
+        });
+      });
+
+      // Booking Form -> WhatsApp
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('pName').value.trim();
+        const phone = document.getElementById('pPhone').value.trim();
+        const age = document.getElementById('pAge').value.trim() || 'N/A';
+        const dateVal = dateInput.value;
+        const session = document.querySelector('input[name="session"]:checked').value;
+        const notes = document.getElementById('pNotes').value.trim() || (currentLang === 'en' ? 'None' : 'कोई नहीं');
+        const refId = 'MC-' + Math.floor(1000 + Math.random() * 9000);
+
+        const [y, m, d] = dateVal.split('-');
+        const formattedDate = `${d}-${m}-${y}`;
+
+        const msg =
+          `Namaste Dr. Sangita Mishra,%0A` +
+          `New OPD Appointment Request (${refId})%0A%0A` +
+          `*Patient:* ${encodeURIComponent(name)}%0A` +
+          `*Age:* ${encodeURIComponent(age)}%0A` +
+          `*Phone:* ${encodeURIComponent(phone)}%0A` +
+          `*Date:* ${encodeURIComponent(formattedDate)}%0A` +
+          `*Session:* ${encodeURIComponent(session)}%0A` +
+          `*Category:* ${encodeURIComponent(selectedReason)}%0A` +
+          `*Symptoms/Notes:* ${encodeURIComponent(notes)}`;
+
+        const confirmBox = document.getElementById('confirmBox');
+        confirmBox.classList.remove('hidden');
+        confirmBox.innerHTML = currentLang === 'en'
+          ? `<strong>Booking Reference: ${refId}</strong><br>Opening WhatsApp so you can send your request directly to Mohini Clinic.`
+          : `<strong>बुकिंग नंबर: ${refId}</strong><br>व्हाट्सएप खुल रहा है — कृपया Send दबाकर अपनी रिक्वेस्ट मोहिनी क्लिनिक को भेज दें।`;
+
+        window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${msg}`, '_blank', 'noopener');
+      });
+
+      // Copy Address
+      document.getElementById('copyAddrBtn').addEventListener('click', () => {
+        const text = document.getElementById('clinicAddress').textContent.trim();
+        const label = document.getElementById('copyAddrText');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            label.textContent = currentLang === 'en' ? 'Copied!' : 'कॉपी हो गया!';
+            setTimeout(() => {
+              label.textContent = currentLang === 'en' ? 'Copy Address' : 'पता कॉपी करें';
+            }, 2000);
+          });
+        }
+      });
+
+      // Scroll Reveal Animation
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Init
+      applyLanguage(getStoredLang());
+      setInterval(updateLiveStatus, 60000);
+    })();
+  </script>
+</body>
+
+</html>

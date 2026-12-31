@@ -14,8 +14,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PortalHeader } from '@/components/portal/PortalHeader';
-import { RazorpayCheckoutButton } from '@/components/portal/RazorpayCheckoutButton';
 import { PaymentBadge, StatusBadge } from '@/components/portal/StatusBadge';
+import { UpiPaymentPanel } from '@/components/portal/UpiPaymentPanel';
 import { SYMPTOM_LABELS } from '@/lib/booking';
 import { formatDateDisplay, getIstDateISO, getIstNow, isSundayDate } from '@/lib/ist-time';
 import type { SessionKey, SymptomChipId } from '@/types';
@@ -431,6 +431,16 @@ export default function PatientPortalPage() {
                     </div>
                   )}
 
+                  {appt.paymentStatus === 'UPI_SUBMITTED' && (
+                    <div className="rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs text-amber-950">
+                      <span className="font-mono font-semibold uppercase tracking-wider block mb-0.5">
+                        UPI Verification Pending
+                      </span>
+                      Sent to <span className="font-mono font-semibold">sangita1972mishra-1@oksbi</span>
+                      {appt.utrNumber ? ` • UTR: ${appt.utrNumber}` : ''}. Dr. Sangita Mishra will confirm shortly.
+                    </div>
+                  )}
+
                   {appt.doctorNotes && (
                     <div className="rounded-xl bg-paper border border-ink/10 p-3 text-xs text-ink/85">
                       <span className="font-mono font-semibold uppercase tracking-wider text-botanical block mb-1">
@@ -443,10 +453,9 @@ export default function PatientPortalPage() {
                   <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-ink/15">
                     {appt.paymentStatus === 'UNPAID' &&
                       appt.status !== 'CANCELLED' && (
-                        <RazorpayCheckoutButton
+                        <UpiPaymentPanel
                           appointment={appt}
-                          patientName={appt.patientName}
-                          onPaid={(updated) =>
+                          onUpdated={(updated) =>
                             setAppointments((prev) =>
                               prev.map((a) => (a.id === updated.id ? updated : a))
                             )

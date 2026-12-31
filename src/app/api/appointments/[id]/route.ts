@@ -9,6 +9,9 @@ import {
 
 const patchSchema = z.object({
   status: z.enum(['PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED']).optional(),
+  paymentStatus: z
+    .enum(['UNPAID', 'PAY_AT_CLINIC', 'UPI_SUBMITTED', 'PAID'])
+    .optional(),
   doctorNotes: z.string().trim().max(1000).optional(),
   enableVideo: z.boolean().optional(),
 });
@@ -82,9 +85,12 @@ export async function PATCH(
       return NextResponse.json({ success: true, appointment: updated });
     }
 
-    // Doctor can update status, doctor notes, and enable Jitsi video room
+    // Doctor can update status, payment verification, doctor notes, and enable Jitsi video room
     const patch: Parameters<typeof updateAppointment>[1] = {};
     if (parsed.data.status) patch.status = parsed.data.status;
+    if (parsed.data.paymentStatus) {
+      patch.paymentStatus = parsed.data.paymentStatus;
+    }
     if (parsed.data.doctorNotes !== undefined) {
       patch.doctorNotes = parsed.data.doctorNotes;
     }

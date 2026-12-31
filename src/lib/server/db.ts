@@ -6,6 +6,7 @@ import type {
   AppointmentStatus,
   ChatMessage,
   ConsultationType,
+  PaymentMethod,
   PaymentStatus,
   PortalAppointment,
   PublicUser,
@@ -396,6 +397,8 @@ export async function listAppointments(
       status: d.status,
       fee: d.fee,
       paymentStatus: d.paymentStatus,
+      paymentMethod: d.paymentMethod,
+      utrNumber: d.utrNumber,
       paymentId: d.paymentId,
       razorpayOrderId: d.razorpayOrderId,
       meetingLink: d.meetingLink,
@@ -439,6 +442,8 @@ export async function findAppointmentById(
       status: d.status,
       fee: d.fee,
       paymentStatus: d.paymentStatus,
+      paymentMethod: d.paymentMethod,
+      utrNumber: d.utrNumber,
       paymentId: d.paymentId,
       razorpayOrderId: d.razorpayOrderId,
       meetingLink: d.meetingLink,
@@ -505,6 +510,8 @@ export async function createAppointment(input: {
       status: d.status,
       fee: d.fee,
       paymentStatus: d.paymentStatus,
+      paymentMethod: d.paymentMethod,
+      utrNumber: d.utrNumber,
       paymentId: d.paymentId,
       razorpayOrderId: d.razorpayOrderId,
       meetingLink: d.meetingLink,
@@ -544,6 +551,8 @@ export async function updateAppointment(
     status: AppointmentStatus;
     doctorNotes: string;
     paymentStatus: PaymentStatus;
+    paymentMethod: PaymentMethod;
+    utrNumber: string;
     paymentId: string;
     razorpayOrderId: string;
     meetingLink: string;
@@ -574,6 +583,8 @@ export async function updateAppointment(
       status: d.status,
       fee: d.fee,
       paymentStatus: d.paymentStatus,
+      paymentMethod: d.paymentMethod,
+      utrNumber: d.utrNumber,
       paymentId: d.paymentId,
       razorpayOrderId: d.razorpayOrderId,
       meetingLink: d.meetingLink,

@@ -2,6 +2,7 @@ import mongoose, { Schema, type Model } from 'mongoose';
 import type {
   AppointmentStatus,
   ConsultationType,
+  PaymentMethod,
   PaymentStatus,
   UserRole,
 } from '@/types/portal';
@@ -34,6 +35,8 @@ export interface AppointmentDoc {
   status: AppointmentStatus;
   fee: number;
   paymentStatus: PaymentStatus;
+  paymentMethod?: PaymentMethod;
+  utrNumber?: string;
   paymentId?: string;
   razorpayOrderId?: string;
   meetingLink?: string;
@@ -88,7 +91,16 @@ const AppointmentSchema = new Schema<AppointmentDoc>(
       default: 'PENDING',
     },
     fee: { type: Number, required: true, default: 300 },
-    paymentStatus: { type: String, enum: ['UNPAID', 'PAID'], default: 'UNPAID' },
+    paymentStatus: {
+      type: String,
+      enum: ['UNPAID', 'PAY_AT_CLINIC', 'UPI_SUBMITTED', 'PAID'],
+      default: 'UNPAID',
+    },
+    paymentMethod: {
+      type: String,
+      enum: ['UPI', 'PAY_AT_CLINIC', 'RAZORPAY'],
+    },
+    utrNumber: { type: String, trim: true },
     paymentId: { type: String },
     razorpayOrderId: { type: String },
     meetingLink: { type: String },

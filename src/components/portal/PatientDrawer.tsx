@@ -40,6 +40,7 @@ export function PatientDrawer({
   const update = async (
     payload: Partial<{
       status: AppointmentStatus;
+      paymentStatus: PortalAppointment['paymentStatus'];
       doctorNotes: string;
       enableVideo: boolean;
     }>,
@@ -126,6 +127,42 @@ export function PatientDrawer({
               : 'In-Clinic OPD'}
           </span>
         </div>
+
+        {/* Direct Payment Verification */}
+        {appointment.paymentStatus !== 'PAID' &&
+          appointment.status !== 'CANCELLED' && (
+            <div className="bento-tile bg-botanical-mint/70 p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-botanical">
+                  {appointment.paymentStatus === 'UPI_SUBMITTED'
+                    ? 'UPI VERIFICATION PENDING'
+                    : appointment.paymentStatus === 'PAY_AT_CLINIC'
+                      ? 'COLLECT AT CLINIC'
+                      : 'PAYMENT PENDING'}
+                </p>
+                {appointment.utrNumber ? (
+                  <p className="font-mono text-xs font-semibold text-ink truncate">
+                    UTR: {appointment.utrNumber}
+                  </p>
+                ) : (
+                  <p className="text-xs text-ink/70">
+                    Confirm once received in SBI / cash
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() =>
+                  update({ paymentStatus: 'PAID' }, `Marked ₹${appointment.fee} paid`)
+                }
+                className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-xl bg-botanical text-ivory text-xs font-semibold shrink-0 hover:bg-botanical-mid"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Mark Paid
+              </button>
+            </div>
+          )}
 
         {/* Contact Actions */}
         <div className="grid grid-cols-2 gap-2.5">

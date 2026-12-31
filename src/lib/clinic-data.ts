@@ -3,6 +3,8 @@ export const CLINIC = {
   phoneRaw: '+919648656667',
   whatsappNumber: '919648656667',
   whatsappBaseUrl: 'https://wa.me/919648656667',
+  upiId: 'sangita1972mishra-1@oksbi',
+  upiPayeeName: 'Dr. Sangita Mishra',
   experienceYears: 28,
   experienceMumbaiYears: 8,
   experienceJaunpurYears: 20,

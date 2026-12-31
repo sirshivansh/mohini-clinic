@@ -8,7 +8,13 @@ export type AppointmentStatus =
   | 'COMPLETED'
   | 'CANCELLED';
 
-export type PaymentStatus = 'UNPAID' | 'PAID';
+export type PaymentStatus =
+  | 'UNPAID'
+  | 'PAY_AT_CLINIC'
+  | 'UPI_SUBMITTED'
+  | 'PAID';
+
+export type PaymentMethod = 'UPI' | 'PAY_AT_CLINIC' | 'RAZORPAY';
 
 export type ConsultationType = 'IN_CLINIC' | 'ONLINE_VIDEO';
 
@@ -38,6 +44,8 @@ export interface PortalAppointment {
   status: AppointmentStatus;
   fee: number;
   paymentStatus: PaymentStatus;
+  paymentMethod?: PaymentMethod;
+  utrNumber?: string;
   paymentId?: string;
   razorpayOrderId?: string;
   meetingLink?: string;

@@ -9,8 +9,8 @@ import { toast } from 'sonner';
 export default function SignupPage() {
   const router = useRouter();
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -21,7 +21,7 @@ export default function SignupPage() {
       const res = await fetch('/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, password }),
+        body: JSON.stringify({ name, phone, email, password }),
       });
       const data = (await res.json()) as {
         success: boolean;
@@ -31,7 +31,7 @@ export default function SignupPage() {
         toast.error(data.error || 'Could not create account');
         return;
       }
-      toast.success('Account created — welcome to Mohini Clinic!');
+      toast.success('Account created! Any past clinic visits with this number are now linked.');
       router.push('/patient');
       router.refresh();
     } catch {
@@ -61,7 +61,7 @@ export default function SignupPage() {
               Create your account
             </h1>
             <p className="text-sm text-ink/70">
-              Track upcoming OPD visits, pay online, chat with Dr. Sangita Mishra, and join video consults.
+              Use the same mobile number given at the clinic to automatically see your past visits & digital parchas.
             </p>
           </div>
 
@@ -86,37 +86,37 @@ export default function SignupPage() {
 
             <div className="space-y-1.5">
               <label
-                htmlFor="signup-email"
+                htmlFor="signup-phone"
                 className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/70"
               >
-                Email *
+                10-Digit Mobile Number *
               </label>
               <input
-                id="signup-email"
-                type="email"
+                id="signup-phone"
+                type="tel"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm text-ink focus:outline-none focus:border-botanical"
+                inputMode="numeric"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="9876543210"
+                className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm font-mono text-ink focus:outline-none focus:border-botanical"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
-                htmlFor="signup-phone"
+                htmlFor="signup-email"
                 className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/70"
               >
-                Mobile Number (Optional)
+                Email (Optional)
               </label>
               <input
-                id="signup-phone"
-                type="tel"
-                inputMode="numeric"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="98765 43210"
-                className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm font-mono text-ink focus:outline-none focus:border-botanical"
+                id="signup-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Optional"
+                className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm text-ink focus:outline-none focus:border-botanical"
               />
             </div>
 

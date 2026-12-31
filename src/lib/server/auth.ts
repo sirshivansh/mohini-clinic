@@ -10,7 +10,8 @@ const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 7; // 7 days
 
 export interface SessionPayload {
   userId: string;
-  email: string;
+  email?: string;
+  phoneNormalized?: string;
   name: string;
   role: UserRole;
 }
@@ -34,6 +35,7 @@ export async function signSessionToken(user: PublicUser): Promise<string> {
   return new SignJWT({
     userId: user.id,
     email: user.email,
+    phoneNormalized: user.phoneNormalized,
     name: user.name,
     role: user.role,
   })
@@ -50,7 +52,6 @@ export async function verifySessionToken(
     const { payload } = await jwtVerify(token, getSecretKey());
     if (
       typeof payload.userId !== 'string' ||
-      typeof payload.email !== 'string' ||
       typeof payload.name !== 'string' ||
       (payload.role !== 'patient' && payload.role !== 'doctor')
     ) {
@@ -58,7 +59,11 @@ export async function verifySessionToken(
     }
     return {
       userId: payload.userId,
-      email: payload.email,
+      email: typeof payload.email === 'string' ? payload.email : undefined,
+      phoneNormalized:
+        typeof payload.phoneNormalized === 'string'
+          ? payload.phoneNormalized
+          : undefined,
       name: payload.name,
       role: payload.role,
     };
@@ -70,7 +75,6 @@ export async function verifySessionToken(
 export async function getSession(
   req?: Request
 ): Promise<SessionPayload | null> {
-  // Support both Authorization: Bearer <token> and httpOnly cookie
   if (req) {
     const authHeader = req.headers.get('authorization');
     if (authHeader?.startsWith('Bearer ')) {

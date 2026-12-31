@@ -14,17 +14,35 @@ export type PaymentStatus =
   | 'UPI_SUBMITTED'
   | 'PAID';
 
-export type PaymentMethod = 'UPI' | 'PAY_AT_CLINIC' | 'RAZORPAY';
+export type PaymentMethod = 'CASH' | 'UPI' | 'PAY_AT_CLINIC' | 'RAZORPAY';
 
 export type ConsultationType = 'IN_CLINIC' | 'ONLINE_VIDEO';
+
+export type BookingSource = 'ONLINE' | 'WALK_IN';
+
+export type FamilyRelation = 'SELF' | 'SPOUSE' | 'CHILD' | 'PARENT' | 'OTHER';
+
+export type Gender = 'F' | 'M' | 'OTHER';
 
 export interface PublicUser {
   id: string;
   name: string;
-  email: string;
+  email?: string;
   phone?: string;
+  phoneNormalized?: string;
   role: UserRole;
   consultationFee?: number;
+  createdAt: string;
+}
+
+export interface FamilyMember {
+  id: string;
+  phoneNormalized: string;
+  ownerUserId?: string;
+  name: string;
+  relation: FamilyRelation;
+  age?: string;
+  gender?: Gender;
   createdAt: string;
 }
 
@@ -34,10 +52,15 @@ export interface PortalAppointment {
   userId: string;
   patientName: string;
   patientPhone?: string;
+  phoneNormalized?: string;
+  familyMemberId?: string;
+  familyMemberName?: string;
+  familyRelation?: FamilyRelation;
   age?: string;
   dateISO: string;
   session: SessionKey;
   consultationType: ConsultationType;
+  bookingSource: BookingSource;
   symptoms: SymptomChipId[];
   notes?: string;
   doctorNotes?: string;
@@ -49,8 +72,26 @@ export interface PortalAppointment {
   paymentId?: string;
   razorpayOrderId?: string;
   meetingLink?: string;
+  followUpDate?: string;
+  followUpRemindedAt?: string;
+  visitNumber?: number;
+  parchaCount?: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface ParchaAttachmentMeta {
+  id: string;
+  appointmentId: string;
+  phoneNormalized?: string;
+  label: string;
+  mimeType: string;
+  sizeKb: number;
+  uploadedAt: string;
+}
+
+export interface ParchaAttachment extends ParchaAttachmentMeta {
+  dataUrl: string;
 }
 
 export interface ChatMessage {
@@ -61,4 +102,24 @@ export interface ChatMessage {
   senderRole: UserRole;
   text: string;
   createdAt: string;
+}
+
+export interface PatientDirectoryEntry {
+  key: string; // phoneNormalized or userId fallback
+  phoneNormalized?: string;
+  primaryName: string;
+  totalVisits: number; // non-cancelled visits
+  lastVisitDate?: string;
+  totalPaidAmount: number;
+  familyMembers: FamilyMember[];
+  appointments: PortalAppointment[];
+}
+
+export interface PhoneLookupResult {
+  found: boolean;
+  phoneNormalized: string;
+  primaryName?: string;
+  priorVisits: number;
+  lastVisitDate?: string;
+  familyMembers: FamilyMember[];
 }

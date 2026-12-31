@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Loader2, Lock, Plus, Stethoscope, User } from 'lucide-react';
@@ -9,9 +9,19 @@ import type { PublicUser } from '@/types/portal';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [isOfflineDemo, setIsOfflineDemo] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d: { storageMode?: 'mongodb' | 'offline' }) => {
+        setIsOfflineDemo(d.storageMode === 'offline');
+      })
+      .catch(() => {});
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -20,7 +30,7 @@ export default function LoginPage() {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ identifier, password }),
       });
       const data = (await res.json()) as {
         success: boolean;
@@ -45,10 +55,10 @@ export default function LoginPage() {
 
   const fillDemo = (role: 'patient' | 'doctor') => {
     if (role === 'doctor') {
-      setEmail('doctor@mohiniclinic.in');
+      setIdentifier('doctor@mohiniclinic.in');
       setPassword('mohini123');
     } else {
-      setEmail('patient@mohiniclinic.in');
+      setIdentifier('9876543210');
       setPassword('patient123');
     }
   };
@@ -83,25 +93,25 @@ export default function LoginPage() {
               Sign in to Mohini Clinic
             </h1>
             <p className="text-sm text-ink/70">
-              Manage appointments, join online video consults, or open the doctor schedule.
+              Use your <strong>10-digit Mobile Number</strong> (or Email) to view visit history, parchas, and appointments.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label
-                htmlFor="login-email"
+                htmlFor="login-identifier"
                 className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/70"
               >
-                Email
+                Mobile Number or Email
               </label>
               <input
-                id="login-email"
-                type="email"
+                id="login-identifier"
+                type="text"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder="9876543210 or email@example.com"
                 className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm text-ink focus:outline-none focus:border-botanical"
               />
             </div>
@@ -138,35 +148,36 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Fill */}
-          <div className="pt-4 border-t border-ink/15 space-y-2.5">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/55">
-              Quick Demo Credentials (Offline / Seeded)
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => fillDemo('patient')}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-botanical-mint border border-botanical/20 text-xs font-semibold text-botanical-dark hover:bg-botanical hover:text-ivory transition-colors"
-              >
-                <User className="w-3.5 h-3.5" aria-hidden="true" />
-                Patient Demo
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo('doctor')}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-paper border border-ink/15 text-xs font-semibold text-ink hover:border-botanical transition-colors"
-              >
-                <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
-                Doctor Demo
-              </button>
+          {isOfflineDemo && (
+            <div className="pt-4 border-t border-ink/15 space-y-2.5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/55">
+                Quick Demo Credentials (Offline Mode Only)
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => fillDemo('patient')}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-botanical-mint border border-botanical/20 text-xs font-semibold text-botanical-dark hover:bg-botanical hover:text-ivory transition-colors"
+                >
+                  <User className="w-3.5 h-3.5" aria-hidden="true" />
+                  Patient Demo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemo('doctor')}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-paper border border-ink/15 text-xs font-semibold text-ink hover:border-botanical transition-colors"
+                >
+                  <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
+                  Doctor Demo
+                </button>
+              </div>
             </div>
-          </div>
+          )}
 
           <p className="text-center text-sm text-ink/70">
             New patient?{' '}
             <Link href="/signup" className="font-semibold text-botanical hover:underline">
-              Create an account
+              Register with Mobile Number
             </Link>
           </p>
         </div>

@@ -5,11 +5,12 @@ import {
   signSessionToken,
   verifyPassword,
 } from '@/lib/server/auth';
-import { findUserByEmail } from '@/lib/server/db';
+import { findUserByIdentifier } from '@/lib/server/db';
 import { checkRateLimit, getClientIp } from '@/lib/server/rate-limit';
 
 const loginSchema = z.object({
-  email: z.string().trim().email('Please enter a valid email'),
+  identifier: z.string().trim().min(3, 'Enter your mobile number or email').optional(),
+  email: z.string().trim().optional(),
   password: z.string().min(1, 'Password is required'),
 });
 
@@ -35,10 +36,18 @@ export async function POST(req: Request) {
       );
     }
 
-    const stored = await findUserByEmail(parsed.data.email);
+    const loginId = (parsed.data.identifier || parsed.data.email || '').trim();
+    if (!loginId) {
+      return NextResponse.json(
+        { success: false, error: 'Enter your 10-digit mobile number or email.' },
+        { status: 400 }
+      );
+    }
+
+    const stored = await findUserByIdentifier(loginId);
     if (!stored) {
       return NextResponse.json(
-        { success: false, error: 'Invalid email or password.' },
+        { success: false, error: 'Invalid mobile/email or password.' },
         { status: 401 }
       );
     }
@@ -46,7 +55,7 @@ export async function POST(req: Request) {
     const valid = await verifyPassword(parsed.data.password, stored.passwordHash);
     if (!valid) {
       return NextResponse.json(
-        { success: false, error: 'Invalid email or password.' },
+        { success: false, error: 'Invalid mobile/email or password.' },
         { status: 401 }
       );
     }
@@ -56,6 +65,7 @@ export async function POST(req: Request) {
       name: stored.name,
       email: stored.email,
       phone: stored.phone,
+      phoneNormalized: stored.phoneNormalized,
       role: stored.role,
       consultationFee: stored.consultationFee,
       createdAt: stored.createdAt,

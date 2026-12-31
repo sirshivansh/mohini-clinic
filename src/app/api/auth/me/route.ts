@@ -1,12 +1,17 @@
 import { NextResponse } from 'next/server';
-import { getSession } from '@/lib/server/auth';
+import {
+  attachSessionCookie,
+  getSession,
+  signSessionToken,
+} from '@/lib/server/auth';
 import { findUserById, getDoctorFee, getStorageMode } from '@/lib/server/db';
-import { isRazorpayConfigured } from '@/lib/server/env';
+import { isGoogleConfigured, isRazorpayConfigured } from '@/lib/server/env';
 
 export async function GET(req: Request) {
   const session = await getSession(req);
   const storageMode = await getStorageMode();
   const consultationFee = await getDoctorFee();
+  const googleConfigured = isGoogleConfigured();
 
   if (!session) {
     return NextResponse.json(
@@ -16,6 +21,7 @@ export async function GET(req: Request) {
         storageMode,
         consultationFee,
         razorpayConfigured: isRazorpayConfigured(),
+        googleConfigured,
       },
       { status: 200 }
     );
@@ -30,19 +36,25 @@ export async function GET(req: Request) {
         storageMode,
         consultationFee,
         razorpayConfigured: isRazorpayConfigured(),
+        googleConfigured,
       },
       { status: 200 }
     );
   }
 
-  return NextResponse.json(
+  // Sliding persistent session: silently refresh the 90-day httpOnly cookie
+  const refreshedToken = await signSessionToken(user);
+  const res = NextResponse.json(
     {
       authenticated: true,
       user,
       storageMode,
       consultationFee,
       razorpayConfigured: isRazorpayConfigured(),
+      googleConfigured,
     },
     { status: 200 }
   );
+  attachSessionCookie(res, refreshedToken);
+  return res;
 }

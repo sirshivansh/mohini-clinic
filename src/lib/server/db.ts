@@ -525,6 +525,67 @@ export async function updateUserPassword(
   }
 }
 
+export async function linkPhoneToUser(
+  userId: string,
+  rawPhone: string
+): Promise<PublicUser | null> {
+  const phoneNormalized = normalizeIndianPhone(rawPhone);
+  if (phoneNormalized.length !== 10) return null;
+  const display = `+91 ${phoneNormalized.slice(0, 5)} ${phoneNormalized.slice(5)}`;
+
+  const mongo = await getMongo();
+  if (mongo) {
+    const conflict = await UserModel.findOne({
+      phoneNormalized,
+      _id: { $ne: userId },
+    }).lean();
+    if (conflict) {
+      throw new Error('PHONE_EXISTS');
+    }
+    const updated = await UserModel.findByIdAndUpdate(
+      userId,
+      { $set: { phone: display, phoneNormalized } },
+      { new: true }
+    ).lean();
+    if (!updated) return null;
+    await linkHistoricalWalkIns(userId, phoneNormalized);
+    const fam = await listFamilyMembersByPhone(phoneNormalized);
+    if (!fam.some((f) => f.relation === 'SELF')) {
+      await createFamilyMember({
+        phoneNormalized,
+        ownerUserId: userId,
+        name: updated.name,
+        relation: 'SELF',
+      });
+    }
+    return toPublicUser(mapUserDoc(updated));
+  }
+
+  const db = await getLocalDb();
+  const conflict = db.users.find(
+    (u) => u.phoneNormalized === phoneNormalized && u.id !== userId
+  );
+  if (conflict) {
+    throw new Error('PHONE_EXISTS');
+  }
+  const doc = db.users.find((u) => u.id === userId);
+  if (!doc) return null;
+  doc.phone = display;
+  doc.phoneNormalized = phoneNormalized;
+  writeLocalFile(db);
+  await linkHistoricalWalkIns(userId, phoneNormalized);
+  const fam = await listFamilyMembersByPhone(phoneNormalized);
+  if (!fam.some((f) => f.relation === 'SELF')) {
+    await createFamilyMember({
+      phoneNormalized,
+      ownerUserId: userId,
+      name: doc.name,
+      relation: 'SELF',
+    });
+  }
+  return toPublicUser(doc);
+}
+
 export async function getDoctorFee(): Promise<number> {
   const env = getEnv();
   const mongo = await getMongo();

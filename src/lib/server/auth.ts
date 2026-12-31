@@ -6,7 +6,8 @@ import type { PublicUser, UserRole } from '@/types/portal';
 import { getEnv } from './env';
 
 export const SESSION_COOKIE_NAME = 'mohini_session';
-const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 7; // 7 days
+// Persistent 90-day sliding session so doctors & patients don't have to re-login constantly
+export const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 90; // 90 days
 
 export interface SessionPayload {
   userId: string;

@@ -51,6 +51,8 @@ const CARE_CHIPS: readonly SymptomChipId[] = [
 export default function PatientPortalPage() {
   const router = useRouter();
   const [user, setUser] = useState<PublicUser | null>(null);
+  const [linkPhoneInput, setLinkPhoneInput] = useState('');
+  const [linkingPhone, setLinkingPhone] = useState(false);
   const [storageMode, setStorageMode] = useState<'mongodb' | 'offline'>('offline');
   const [fee, setFee] = useState(300);
   const [appointments, setAppointments] = useState<PortalAppointment[]>([]);
@@ -242,6 +244,33 @@ export default function PatientPortalPage() {
       toast.success(`Booked! Ref: ${data.appointment.refId}`);
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleLinkPhone = async (e: FormEvent) => {
+    e.preventDefault();
+    setLinkingPhone(true);
+    try {
+      const res = await fetch('/api/auth/link-phone', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: linkPhoneInput }),
+      });
+      const data = (await res.json()) as {
+        success: boolean;
+        user?: PublicUser;
+        error?: string;
+      };
+      if (!res.ok || !data.success || !data.user) {
+        toast.error(data.error || 'Could not link mobile number.');
+        return;
+      }
+      setUser(data.user);
+      setLinkPhoneInput('');
+      toast.success('Mobile number linked! Loading your past visits…');
+      await loadData();
+    } finally {
+      setLinkingPhone(false);
     }
   };
 
@@ -566,6 +595,40 @@ export default function PatientPortalPage() {
               {appointments.filter((a) => a.status !== 'CANCELLED').length}
             </span>
           </div>
+
+          {user && !user.phoneNormalized && (
+            <form
+              onSubmit={handleLinkPhone}
+              className="bento-tile bg-amber-50 border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="space-y-0.5">
+                <p className="text-xs font-semibold text-amber-950">
+                  Link your 10-digit mobile number
+                </p>
+                <p className="text-[11px] text-amber-900/80">
+                  Automatically pulls past walk-in visits & digital parchas.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <input
+                  type="tel"
+                  required
+                  inputMode="numeric"
+                  value={linkPhoneInput}
+                  onChange={(e) => setLinkPhoneInput(e.target.value)}
+                  placeholder="9876543210"
+                  className="w-36 min-h-[38px] px-3 rounded-xl bg-white border border-amber-300 font-mono text-xs text-ink"
+                />
+                <button
+                  type="submit"
+                  disabled={linkingPhone}
+                  className="min-h-[38px] px-3.5 rounded-xl bg-botanical text-ivory text-xs font-semibold"
+                >
+                  {linkingPhone ? '…' : 'Link'}
+                </button>
+              </div>
+            </form>
+          )}
 
           {appointments.length === 0 ? (
             <div className="bento-tile bg-white p-10 text-center space-y-2">

@@ -50,8 +50,8 @@ export const en = {
     mapTileEyebrow: 'DIRECTIONS',
     mapTileSnippet: 'Mirzapur Rd, Ruhatta, Olandganj',
     credentialsEyebrow: 'VERIFIED QUALIFICATIONS',
-    experienceBadge: '25+ YRS EXP',
-    experienceLabel: '25+ Years Experience',
+    experienceBadge: '28 YRS EXP',
+    experienceLabel: '28 Years • 8 Mumbai, 20 Jaunpur',
     doctorRole: 'Ayurvedic Physician & Family Healthcare',
   },
   highlights: {
@@ -78,7 +78,7 @@ export const en = {
     eyebrow: 'Meet Your Doctor',
     name: 'Dr. Sangita Mishra',
     role: 'Ayurvedic Physician & Family Healthcare Practitioner',
-    bio: 'With 25+ years of clinical experience and training in Mumbai and Lucknow across Ayurvedic medicine, gynecology & obstetrics, child health, and pharmacy, Dr. Sangita Mishra offers unhurried, attentive consultations for every member of your family. At Mohini Clinic, we listen carefully and guide you with clear, honest, and practical care. We look forward to seeing you.',
+    bio: 'With 28 years of clinical experience (8 years in Mumbai and 20 years in Jaunpur) and training in Mumbai and Lucknow across Ayurvedic medicine, gynecology & obstetrics, child health, and pharmacy, Dr. Sangita Mishra offers unhurried, attentive consultations for every member of your family. At Mohini Clinic, we listen carefully and guide you with clear, honest, and practical care. We look forward to seeing you.',
     qualificationsHeading: 'Verified Qualifications',
   },
   services: {
@@ -222,12 +222,12 @@ export const en = {
   trust: {
     eyebrow: 'TRUSTED LOCAL CLINIC',
     items: [
-      { value: '25+', label: 'Years of Experience' },
+      { value: '28 Yrs', label: '8 yrs Mumbai • 20 yrs Jaunpur' },
       { value: '5.0', label: 'Google Maps Rating' },
       { value: 'Trusted', label: 'Positive Patient Response' },
       { value: '6 Days', label: 'Mon–Sat Morning & Evening OPD' },
     ],
-    note: 'A trusted neighbourhood clinic visited daily by families across Jaunpur — known for attentive listening, honest guidance, and positive patient outcomes.',
+    note: 'Serving Jaunpur families for 20 years (following 8 years of clinical practice in Mumbai) — known for attentive listening, honest guidance, and positive patient outcomes.',
   },
   install: {
     title: 'Install as an app',
@@ -328,8 +328,8 @@ export const hi: Dict = {
     mapTileEyebrow: 'रास्ता देखें',
     mapTileSnippet: 'मिर्जापुर रोड, रूहट्टा, ओलंदगंज',
     credentialsEyebrow: 'प्रमाणित योग्यताएँ',
-    experienceBadge: '25+ वर्ष अनुभव',
-    experienceLabel: '25+ वर्षों का अनुभव',
+    experienceBadge: '28 वर्ष अनुभव',
+    experienceLabel: '28 वर्ष • 8 मुंबई, 20 जौनपुर',
     doctorRole: 'आयुर्वेद चिकित्सक एवं पारिवारिक स्वास्थ्य',
   },
   highlights: {
@@ -356,7 +356,7 @@ export const hi: Dict = {
     eyebrow: 'आपकी चिकित्सक',
     name: 'डा. संगीता मिश्रा',
     role: 'आयुर्वेद चिकित्सक एवं पारिवारिक स्वास्थ्य परामर्शदाता',
-    bio: '25+ वर्षों के अनुभव तथा मुंबई और लखनऊ से आयुर्वेद चिकित्सा, स्त्री रोग एवं प्रसूति, बाल स्वास्थ्य और फार्मेसी में प्रशिक्षित डा. संगीता मिश्रा पूरे परिवार के लिए शांत और संवेदनशील परामर्श देती हैं। मोहिनी क्लिनिक में हम आपकी बात ध्यान से सुनते हैं और सरल व भरोसेमंद मार्गदर्शन देते हैं। आपसे मिलकर खुशी होगी।',
+    bio: '28 वर्षों के अनुभव (8 वर्ष मुंबई में और 20 वर्ष जौनपुर में) तथा मुंबई और लखनऊ से आयुर्वेद चिकित्सा, स्त्री रोग एवं प्रसूति, बाल स्वास्थ्य और फार्मेसी में प्रशिक्षित डा. संगीता मिश्रा पूरे परिवार के लिए शांत और संवेदनशील परामर्श देती हैं। मोहिनी क्लिनिक में हम आपकी बात ध्यान से सुनते हैं और सरल व भरोसेमंद मार्गदर्शन देते हैं। आपसे मिलकर खुशी होगी।',
     qualificationsHeading: 'प्रमाणित शैक्षणिक योग्यताएँ',
   },
   services: {
@@ -500,12 +500,12 @@ export const hi: Dict = {
   trust: {
     eyebrow: 'जौनपुर के परिवारों का भरोसा',
     items: [
-      { value: '25+', label: 'वर्षों का अनुभव' },
+      { value: '28 वर्ष', label: '8 वर्ष मुंबई • 20 वर्ष जौनपुर' },
       { value: '5.0', label: 'गूगल मैप्स रेटिंग' },
       { value: 'भरोसेमंद', label: 'सकारात्मक मरीज अनुभव' },
       { value: '6 दिन', label: 'सोम–शनि सुबह व शाम OPD' },
     ],
-    note: 'जौनपुर के अनेक परिवार प्रतिदिन मोहिनी क्लिनिक पर भरोसा करते हैं — शांत परामर्श, सही मार्गदर्शन और सकारात्मक परिणामों के साथ।',
+    note: 'मुंबई में 8 वर्षों और जौनपुर में 20 वर्षों से परिवारों का भरोसा — शांत परामर्श, सही मार्गदर्शन और सकारात्मक परिणामों के साथ।',
   },
   install: {
     title: 'ऐप के रूप में इंस्टॉल करें',

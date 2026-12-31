@@ -3,7 +3,9 @@ export const CLINIC = {
   phoneRaw: '+919648656667',
   whatsappNumber: '919648656667',
   whatsappBaseUrl: 'https://wa.me/919648656667',
-  experienceYears: 25,
+  experienceYears: 28,
+  experienceMumbaiYears: 8,
+  experienceJaunpurYears: 20,
   rating: 5.0,
   geo: {
     lat: 25.7404924,

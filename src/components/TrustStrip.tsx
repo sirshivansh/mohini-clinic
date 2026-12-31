@@ -40,8 +40,8 @@ export function TrustStrip() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`font-display text-2xl sm:text-3xl font-semibold text-botanical leading-none tracking-tight tabular-nums ${
-                        lang === 'hi' && idx >= 2 ? '!font-deva text-xl sm:text-2xl' : ''
+                      className={`font-display text-xl sm:text-3xl font-semibold text-botanical leading-none tracking-tight tabular-nums whitespace-nowrap ${
+                        lang === 'hi' && idx >= 2 ? '!font-deva text-lg sm:text-2xl' : ''
                       }`}
                     >
                       {item.value}

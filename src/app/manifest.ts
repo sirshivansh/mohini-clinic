@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Mohini Clinic — Dr. Sangita Mishra',
     short_name: 'Mohini Clinic',
     description:
-      'Trusted family healthcare in Jaunpur by Dr. Sangita Mishra (25+ years experience; B.A.M.S., C.G.O., C.C.H., D. Pharma).',
+      'Trusted family healthcare in Jaunpur by Dr. Sangita Mishra (28 years experience — 8 yrs Mumbai, 20 yrs Jaunpur; B.A.M.S., C.G.O., C.C.H., D. Pharma).',
     start_url: '/',
     display: 'standalone',
     background_color: '#F7F5F0',

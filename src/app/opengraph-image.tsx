@@ -90,7 +90,7 @@ export default function OpenGraphImage() {
                 opacity: 0.8,
               }}
             >
-              B.A.M.S. • C.G.O. • C.C.H. • D. Pharma • 25+ Years Experience
+              B.A.M.S. • C.G.O. • C.C.H. • D. Pharma • 8 yrs Mumbai, 20 yrs Jaunpur
             </div>
           </div>
 

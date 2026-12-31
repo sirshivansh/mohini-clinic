@@ -11,6 +11,7 @@ import { useLang } from '@/context/LanguageContext';
 import { CLINIC } from '@/lib/clinic-data';
 import { ClinicStatusPill } from './ClinicStatusPill';
 import { DoctorCard } from './DoctorCard';
+import { HowToUseStrip } from './HowToUseStrip';
 
 export function Hero() {
   const { lang, dict, openBooking } = useLang();
@@ -152,6 +153,9 @@ export function Hero() {
             </div>
           </a>
         </motion.div>
+
+        {/* HOW TO USE QUICK STRIP — right below Doctor Photo & Qualifications */}
+        <HowToUseStrip />
 
         {/* ROW 2 LEFT: Editorial Masthead Tile */}
         <motion.div

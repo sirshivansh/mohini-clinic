@@ -259,6 +259,20 @@ export default function LoginPage() {
               {hi ? 'मुफ़्त खाता बनाएँ' : 'Create free account'}
             </Link>
           </p>
+
+          <p className="text-center text-[11px] text-ink/55 pt-1 flex flex-wrap items-center justify-center gap-2">
+            <Link href="/privacy" className="hover:text-botanical underline underline-offset-2">
+              <span className={hi ? 'font-deva text-xs' : 'font-mono uppercase tracking-wider'}>
+                {hi ? 'गोपनीयता नीति' : 'Privacy Policy'}
+              </span>
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link href="/terms" className="hover:text-botanical underline underline-offset-2">
+              <span className={hi ? 'font-deva text-xs' : 'font-mono uppercase tracking-wider'}>
+                {hi ? 'सेवा की शर्तें' : 'Terms of Service'}
+              </span>
+            </Link>
+          </p>
         </div>
       </div>
     </main>

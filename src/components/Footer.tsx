@@ -98,7 +98,7 @@ export function Footer() {
 
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/55">
           <p className={lang === 'hi' ? 'font-deva' : ''}>{dict.footer.copyright}</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
             <Link
               href="/guide"
               className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
@@ -111,6 +111,20 @@ export function Footer() {
               className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
             >
               Patient & Doctor Portal
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
+              href="/privacy"
+              className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
+            >
+              {lang === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
+              href="/terms"
+              className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
+            >
+              {lang === 'hi' ? 'सेवा की शर्तें' : 'Terms of Service'}
             </Link>
             <span aria-hidden="true">•</span>
             <p className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase">

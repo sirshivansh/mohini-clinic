@@ -124,7 +124,7 @@ export function ServicesSection() {
 
                 <div
                   className={`flex flex-wrap items-center justify-between gap-3 pt-4 border-t w-full ${
-                    isDark ? 'border-ivory/15' : 'border-ink/12'
+                    isDark ? 'border-ivory/15' : 'border-ink/15'
                   }`}
                 >
                   <div className="flex flex-wrap gap-1.5">

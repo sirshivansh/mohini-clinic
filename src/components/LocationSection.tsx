@@ -147,7 +147,7 @@ export function LocationSection() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-ink/12 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+              <div className="pt-4 border-t border-ink/15 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
                 <Phone className="w-4 h-4 text-botanical shrink-0" aria-hidden="true" />
                 <span className={`text-ink/70 font-medium whitespace-nowrap ${lang === 'hi' ? 'font-deva' : ''}`}>
                   {dict.location.phoneLabel}:

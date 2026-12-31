@@ -29,10 +29,134 @@ export function Hero() {
       className="max-w-[1200px] mx-auto px-3 sm:px-4 pt-3 sm:pt-4 scroll-mt-24"
     >
       <div className="grid grid-cols-2 md:grid-cols-12 gap-3.5 sm:gap-4">
-        {/* TILE 1: Editorial Masthead (col-span-2 md:col-span-7) */}
+        {/* ROW 1 LEFT: Editorial Doctor Portrait (first thing patients see!) */}
         <motion.div
           {...enter}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="col-span-2 md:col-span-5 min-w-0"
+        >
+          <DoctorCard />
+        </motion.div>
+
+        {/* ROW 1 RIGHT: Verified Qualifications (with 25 Yrs Experience) + Instant Action Row */}
+        <motion.div
+          {...enter}
+          transition={{ duration: 0.42, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="col-span-2 md:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4 min-w-0"
+        >
+          {/* Credentials Index Tile (first right below photo on mobile) */}
+          <div className="col-span-2 bento-tile bg-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p
+                className={`text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/60 ${
+                  lang === 'hi' ? 'font-deva text-xs normal-case tracking-normal' : 'font-mono'
+                }`}
+              >
+                {dict.hero.credentialsEyebrow}
+              </p>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-botanical-mint border border-ink/15 text-botanical-dark font-semibold ${
+                  lang === 'hi'
+                    ? 'font-deva text-[11px] leading-[1.35]'
+                    : 'font-mono text-[10px] uppercase tracking-wider'
+                }`}
+              >
+                {dict.hero.experienceLabel}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {CLINIC.degrees.map((deg, idx) => (
+                <div
+                  key={deg.code}
+                  className="flex items-start gap-3 p-3 rounded-2xl bg-paper border border-ink/10"
+                >
+                  <span className="font-mono text-xs font-semibold text-vermilion tabular-nums pt-0.5 shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono font-semibold text-xs sm:text-sm text-ink leading-snug">
+                      {deg.code}{' '}
+                      <span className="text-ink/55 font-normal">
+                        {deg.institution}
+                      </span>
+                    </p>
+                    <p
+                      className={`text-xs text-ink/70 mt-0.5 ${
+                        lang === 'hi' ? 'font-deva leading-[1.65]' : 'leading-snug'
+                      }`}
+                    >
+                      {lang === 'hi' ? deg.hiLabel : deg.enLabel}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 1-Tap Call Tile (Soft Mint Wash) */}
+          <a
+            href={`tel:${CLINIC.phoneRaw}`}
+            className="col-span-1 rounded-[20px] md:rounded-[24px] bg-botanical-mint text-ink p-4 sm:p-5 tactile-btn flex flex-col justify-between gap-4 min-h-[136px] min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="w-10 h-10 rounded-xl bg-botanical text-ivory border-[1.5px] border-ink flex items-center justify-center shrink-0">
+                <Phone className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-ink/70 shrink-0" aria-hidden="true" />
+            </div>
+
+            <div className="min-w-0 space-y-1">
+              <p
+                className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-botanical-dark ${
+                  lang === 'hi' ? 'font-deva text-xs normal-case tracking-normal' : 'font-mono'
+                }`}
+              >
+                {dict.hero.callTileEyebrow}
+              </p>
+              <p className="font-mono font-semibold text-xs sm:text-base text-ink tabular-nums break-words leading-tight">
+                {CLINIC.phoneDisplay}
+              </p>
+            </div>
+          </a>
+
+          {/* 1-Tap Directions Tile (Crisp White) */}
+          <a
+            href={CLINIC.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="col-span-1 rounded-[20px] md:rounded-[24px] bg-white text-ink p-4 sm:p-5 tactile-btn flex flex-col justify-between gap-4 min-h-[136px] min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="w-10 h-10 rounded-xl bg-paper text-vermilion border-[1.5px] border-ink flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-ink/70 shrink-0" aria-hidden="true" />
+            </div>
+
+            <div className="min-w-0 space-y-1">
+              <p
+                className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-ink/60 ${
+                  lang === 'hi' ? 'font-deva text-xs normal-case tracking-normal' : 'font-mono'
+                }`}
+              >
+                {dict.hero.mapTileEyebrow}
+              </p>
+              <p
+                className={`font-semibold text-xs sm:text-sm text-ink leading-snug ${
+                  lang === 'hi' ? 'font-deva leading-[1.55]' : ''
+                }`}
+              >
+                {dict.hero.mapTileSnippet}
+              </p>
+            </div>
+          </a>
+        </motion.div>
+
+        {/* ROW 2 LEFT: Editorial Masthead Tile */}
+        <motion.div
+          {...enter}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="col-span-2 md:col-span-7 bento-tile bg-white p-5 sm:p-8 flex flex-col justify-between gap-6"
         >
           <div className="space-y-4">
@@ -90,131 +214,13 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* TILE 2: Live IST Status & Digital Clock (col-span-2 md:col-span-5) */}
-        <motion.div
-          {...enter}
-          transition={{ duration: 0.42, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-2 md:col-span-5 min-w-0"
-        >
-          <ClinicStatusPill />
-        </motion.div>
-
-        {/* TILE 3: Editorial Doctor Portrait (col-span-2 md:col-span-5) */}
-        <motion.div
-          {...enter}
-          transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-2 md:col-span-5 min-w-0"
-        >
-          <DoctorCard />
-        </motion.div>
-
-        {/* TILE 4: Instant Action Widget Row + Credentials Index (col-span-2 md:col-span-7) */}
+        {/* ROW 2 RIGHT: Live IST Status & Digital Clock Tile */}
         <motion.div
           {...enter}
           transition={{ duration: 0.45, delay: 0.11, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-2 md:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4 min-w-0"
+          className="col-span-2 md:col-span-5 min-w-0"
         >
-          {/* 1-Tap Call Tile (Soft Mint Wash) */}
-          <a
-            href={`tel:${CLINIC.phoneRaw}`}
-            className="col-span-1 rounded-[20px] md:rounded-[24px] bg-botanical-mint text-ink p-4 sm:p-5 tactile-btn flex flex-col justify-between gap-5 min-h-[144px] min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <span className="w-10 h-10 rounded-xl bg-botanical text-ivory border-[1.5px] border-ink flex items-center justify-center shrink-0">
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              </span>
-              <ArrowUpRight className="w-4 h-4 text-ink/70 shrink-0" aria-hidden="true" />
-            </div>
-
-            <div className="min-w-0 space-y-1">
-              <p
-                className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-botanical-dark ${
-                  lang === 'hi' ? 'font-deva text-xs normal-case tracking-normal' : 'font-mono'
-                }`}
-              >
-                {dict.hero.callTileEyebrow}
-              </p>
-              <p className="font-mono font-semibold text-xs sm:text-base text-ink tabular-nums break-words leading-tight">
-                {CLINIC.phoneDisplay}
-              </p>
-            </div>
-          </a>
-
-          {/* 1-Tap Directions Tile (Crisp White) */}
-          <a
-            href={CLINIC.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="col-span-1 rounded-[20px] md:rounded-[24px] bg-white text-ink p-4 sm:p-5 tactile-btn flex flex-col justify-between gap-5 min-h-[144px] min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <span className="w-10 h-10 rounded-xl bg-paper text-vermilion border-[1.5px] border-ink flex items-center justify-center shrink-0">
-                <MapPin className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              </span>
-              <ArrowUpRight className="w-4 h-4 text-ink/70 shrink-0" aria-hidden="true" />
-            </div>
-
-            <div className="min-w-0 space-y-1">
-              <p
-                className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-ink/60 ${
-                  lang === 'hi' ? 'font-deva text-xs normal-case tracking-normal' : 'font-mono'
-                }`}
-              >
-                {dict.hero.mapTileEyebrow}
-              </p>
-              <p
-                className={`font-semibold text-xs sm:text-sm text-ink leading-snug ${
-                  lang === 'hi' ? 'font-deva leading-[1.55]' : ''
-                }`}
-              >
-                {dict.hero.mapTileSnippet}
-              </p>
-            </div>
-          </a>
-
-          {/* Credentials Index Tile (col-span-2) */}
-          <div className="col-span-2 bento-tile bg-white p-5 sm:p-6 flex flex-col justify-between gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <p
-                className={`text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/60 ${
-                  lang === 'hi' ? 'font-deva text-xs normal-case tracking-normal' : 'font-mono'
-                }`}
-              >
-                {dict.hero.credentialsEyebrow}
-              </p>
-              <span className="font-mono text-[10px] font-semibold text-botanical uppercase tracking-wider">
-                01—04
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {CLINIC.degrees.map((deg, idx) => (
-                <div
-                  key={deg.code}
-                  className="flex items-start gap-3 p-3 rounded-2xl bg-paper border border-ink/10"
-                >
-                  <span className="font-mono text-xs font-semibold text-vermilion tabular-nums pt-0.5 shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono font-semibold text-xs sm:text-sm text-ink leading-snug">
-                      {deg.code}{' '}
-                      <span className="text-ink/55 font-normal">
-                        {deg.institution}
-                      </span>
-                    </p>
-                    <p
-                      className={`text-xs text-ink/70 mt-0.5 ${
-                        lang === 'hi' ? 'font-deva leading-[1.65]' : 'leading-snug'
-                      }`}
-                    >
-                      {lang === 'hi' ? deg.hiLabel : deg.enLabel}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ClinicStatusPill />
         </motion.div>
       </div>
     </section>

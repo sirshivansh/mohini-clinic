@@ -13,7 +13,7 @@ Production-grade bilingual (**English ↔ हिंदी**) website for **Mohin
   - Holistic Ayurvedic Care (`B.A.M.S.`, Mumbai)
 - **WhatsApp Appointment Booking Flow**:
   - Swipeable `vaul` bottom drawer on mobile (`<768px`) / centered Framer Motion modal on desktop (`≥768px`).
-  - Today/Tomorrow quick pills, Sunday warning (disables submit), past-session-today grace, symptom/care-area chips, `MC-XXXX` reference ID, WhatsApp handoff (`https://wa.me/919451162372`), and `sonner` toast confirmation.
+  - Today/Tomorrow quick pills, Sunday warning (disables submit), past-session-today grace, symptom/care-area chips, `MC-XXXX` reference ID, WhatsApp handoff (`https://wa.me/919648656667`), and `sonner` toast confirmation.
 - **Doctor Photo Monogram Fallback**: Loads `public/doctor.jpg` when present and gracefully falls back to an editorial emerald monogram card if absent or broken.
 - **Internal `/desk` Route**: PIN-protected (default `1947`, 5-attempt lockout with 60s cooldown) appointment viewer backed by the swappable `AppointmentAdapter` interface (`LocalStorageAdapter` shipped by default).
 - **SEO & Social Preview**: Schema.org `MedicalClinic` + `Physician` JSON-LD, lazy-loaded Google Maps iframe via `IntersectionObserver`, Web Share API with clipboard fallback, and dynamic 1200×630 OpenGraph image via `src/app/opengraph-image.tsx`.

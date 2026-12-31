@@ -1,8 +1,9 @@
 export const CLINIC = {
-  phoneDisplay: '+91 94511 62372',
-  phoneRaw: '+919451162372',
-  whatsappNumber: '919451162372',
-  whatsappBaseUrl: 'https://wa.me/919451162372',
+  phoneDisplay: '+91 96486 56667',
+  phoneRaw: '+919648656667',
+  whatsappNumber: '919648656667',
+  whatsappBaseUrl: 'https://wa.me/919648656667',
+  experienceYears: 25,
   rating: 5.0,
   geo: {
     lat: 25.7404924,

@@ -90,7 +90,7 @@ export default function OpenGraphImage() {
                 opacity: 0.78,
               }}
             >
-              B.A.M.S. • C.G.O. • C.C.H. • D. Pharma
+              B.A.M.S. • C.G.O. • C.C.H. • D. Pharma • 25 Years Experience
             </div>
           </div>
 
@@ -174,7 +174,7 @@ export default function OpenGraphImage() {
               CALL & WHATSAPP
             </div>
             <div style={{ fontSize: '28px', color: '#111413', fontWeight: 700 }}>
-              +91 94511 62372
+              +91 96486 56667
             </div>
           </div>
         </div>

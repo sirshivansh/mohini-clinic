@@ -50,6 +50,8 @@ export const en = {
     mapTileEyebrow: 'DIRECTIONS',
     mapTileSnippet: 'Mirzapur Rd, Ruhatta, Olandganj',
     credentialsEyebrow: 'VERIFIED QUALIFICATIONS',
+    experienceBadge: '25 YRS EXP',
+    experienceLabel: '25 Years Experience',
     doctorRole: 'Ayurvedic Physician & Family Healthcare',
   },
   highlights: {
@@ -76,7 +78,7 @@ export const en = {
     eyebrow: 'Meet Your Doctor',
     name: 'Dr. Sangita Mishra',
     role: 'Ayurvedic Physician & Family Healthcare Practitioner',
-    bio: 'Trained in Mumbai and Lucknow across Ayurvedic medicine, gynecology & obstetrics, child health, and pharmacy, Dr. Sangita Mishra offers unhurried, attentive consultations for every member of your family. At Mohini Clinic, we listen carefully and guide you with clear, honest, and practical care. We look forward to seeing you.',
+    bio: 'With 25 years of clinical experience and training in Mumbai and Lucknow across Ayurvedic medicine, gynecology & obstetrics, child health, and pharmacy, Dr. Sangita Mishra offers unhurried, attentive consultations for every member of your family. At Mohini Clinic, we listen carefully and guide you with clear, honest, and practical care. We look forward to seeing you.',
     qualificationsHeading: 'Verified Qualifications',
   },
   services: {
@@ -227,7 +229,7 @@ export const en = {
       },
       {
         q: 'Is Mohini Clinic open on Sundays?',
-        a: 'No, Sunday is our weekly off. Regular OPD runs Monday to Saturday. On public holidays, please call +91 94511 62372 before visiting.',
+        a: 'No, Sunday is our weekly off. Regular OPD runs Monday to Saturday. On public holidays, please call +91 96486 56667 before visiting.',
       },
       {
         q: 'What should I bring for my consultation?',
@@ -308,6 +310,8 @@ export const hi: Dict = {
     mapTileEyebrow: 'रास्ता देखें',
     mapTileSnippet: 'मिर्जापुर रोड, रूहट्टा, ओलंदगंज',
     credentialsEyebrow: 'प्रमाणित योग्यताएँ',
+    experienceBadge: '25 वर्ष अनुभव',
+    experienceLabel: '25 वर्षों का अनुभव',
     doctorRole: 'आयुर्वेद चिकित्सक एवं पारिवारिक स्वास्थ्य',
   },
   highlights: {
@@ -334,7 +338,7 @@ export const hi: Dict = {
     eyebrow: 'आपकी चिकित्सक',
     name: 'डा. संगीता मिश्रा',
     role: 'आयुर्वेद चिकित्सक एवं पारिवारिक स्वास्थ्य परामर्शदाता',
-    bio: 'मुंबई और लखनऊ से आयुर्वेद चिकित्सा, स्त्री रोग एवं प्रसूति, बाल स्वास्थ्य और फार्मेसी में प्रशिक्षित डा. संगीता मिश्रा पूरे परिवार के लिए शांत और संवेदनशील परामर्श देती हैं। मोहिनी क्लिनिक में हम आपकी बात ध्यान से सुनते हैं और सरल व भरोसेमंद मार्गदर्शन देते हैं। आपसे मिलकर खुशी होगी।',
+    bio: '25 वर्षों के अनुभव तथा मुंबई और लखनऊ से आयुर्वेद चिकित्सा, स्त्री रोग एवं प्रसूति, बाल स्वास्थ्य और फार्मेसी में प्रशिक्षित डा. संगीता मिश्रा पूरे परिवार के लिए शांत और संवेदनशील परामर्श देती हैं। मोहिनी क्लिनिक में हम आपकी बात ध्यान से सुनते हैं और सरल व भरोसेमंद मार्गदर्शन देते हैं। आपसे मिलकर खुशी होगी।',
     qualificationsHeading: 'प्रमाणित शैक्षणिक योग्यताएँ',
   },
   services: {
@@ -485,7 +489,7 @@ export const hi: Dict = {
       },
       {
         q: 'क्या रविवार को क्लिनिक खुला रहता है?',
-        a: 'नहीं, रविवार को क्लिनिक बंद रहता है। नियमित OPD सोमवार से शनिवार तक चलती है। किसी त्योहार या अवकाश पर आने से पहले +91 94511 62372 पर कॉल कर लें।',
+        a: 'नहीं, रविवार को क्लिनिक बंद रहता है। नियमित OPD सोमवार से शनिवार तक चलती है। किसी त्योहार या अवकाश पर आने से पहले +91 96486 56667 पर कॉल कर लें।',
       },
       {
         q: 'दिखाने आते समय क्या साथ लाना चाहिए?',

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Star } from 'lucide-react';
+import { Award, Star } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import { CLINIC } from '@/lib/clinic-data';
 
@@ -20,7 +20,7 @@ export function DoctorCard() {
   return (
     <div
       id="doctor"
-      className="bento-tile relative overflow-hidden bg-botanical-mint h-full min-h-[340px] sm:min-h-[390px] scroll-mt-24 group"
+      className="bento-tile relative overflow-hidden bg-botanical-mint h-full min-h-[360px] sm:min-h-[410px] scroll-mt-24 group"
     >
       {!imgFailed ? (
         /* eslint-disable-next-line @next/next/no-img-element */
@@ -53,7 +53,15 @@ export function DoctorCard() {
         </div>
       )}
 
-      {/* Top Rating Pill Badge */}
+      {/* Top Left: 25 Years Experience Badge */}
+      <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/95 backdrop-blur-sm border-[1.5px] border-ivory/25 text-ivory font-mono text-[10px] sm:text-[11px] font-semibold shadow-tactile-sm">
+        <Award className="w-3.5 h-3.5 text-[#86E6C6] shrink-0" aria-hidden="true" />
+        <span className={lang === 'hi' ? 'font-deva text-[11px] leading-none' : 'tracking-wider'}>
+          {dict.hero.experienceBadge}
+        </span>
+      </div>
+
+      {/* Top Right: Rating Pill Badge */}
       <a
         href={CLINIC.mapsUrl}
         target="_blank"
@@ -80,11 +88,14 @@ export function DoctorCard() {
           {dict.doctor.name}
         </p>
         <p
-          className={`text-xs sm:text-sm text-ivory/75 mt-1 ${
+          className={`text-xs sm:text-sm text-ivory/80 mt-1 ${
             lang === 'hi' ? 'font-deva leading-[1.6]' : ''
           }`}
         >
-          {dict.hero.doctorRole}
+          {dict.hero.doctorRole} •{' '}
+          <span className="text-[#86E6C6] font-semibold">
+            {dict.hero.experienceLabel}
+          </span>
         </p>
       </div>
     </div>

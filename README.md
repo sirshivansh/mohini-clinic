@@ -56,10 +56,28 @@ npx vercel --prod
 
 ## Directory Highlights
 
+- `src/app/login/page.tsx` & `src/app/signup/page.tsx` — Patient & Doctor JWT auth (`httpOnly` cookie, rate-limited)
+- `src/app/patient/page.tsx` — Patient portal: In-Clinic OPD & Online Video booking, Razorpay / sandbox checkout, status badges, Jitsi Meet & live chat
+- `src/app/doctor/page.tsx` — Doctor dashboard: AnalyticsBar, consultation fee editor, date-grouped timeline, slide-out PatientDrawer (confirm/complete/cancel/clinical notes)
+- `src/app/meeting/[appointmentId]/page.tsx` — Embedded Jitsi Meet video consultation + live polling chat (`GET`/`POST /api/messages/[appointmentId]`)
+- `src/lib/server/` — Unified MongoDB Atlas (Mongoose) repository with automatic offline-resilient local JSON/memory fallback when `MONGODB_URI` is unset
+- `src/app/api/` — Next.js App Router REST endpoints for auth, appointments, doctor settings, Razorpay payments, and live chat
 - `src/app/opengraph-image.tsx` — Dynamic 1200×630 social card (`ImageResponse`)
-- `src/app/desk/page.tsx` — Hidden PIN-gated internal appointments view
+- `src/app/desk/page.tsx` — PIN-gated (`1947`) local WhatsApp drafts viewer
 - `src/lib/ist-time.ts` — Pure IST clock and OPD status engine
 - `src/lib/booking.ts` — Booking validation, `MC-XXXX` ref IDs, WhatsApp URL builder
 - `src/lib/desk-store.ts` — `AppointmentAdapter` interface and `LocalStorageAdapter`
 - `src/i18n/dictionary.ts` — Strictly typed English & Hindi dictionary
 - `v1-html/index.html` — Original static HTML reference (kept untouched)
+
+## Environment Variables (Optional — See `.env.example`)
+
+Without env vars, the portal automatically runs in **Offline Demo Mode** with seeded accounts:
+- **Doctor:** `doctor@mohiniclinic.in` / `mohini123`
+- **Patient:** `patient@mohiniclinic.in` / `patient123`
+
+Add these in Vercel → Settings → Environment Variables for persistent cloud production:
+- `MONGODB_URI` — MongoDB Atlas connection string
+- `JWT_SECRET` — Strong random secret for signing session cookies
+- `RAZORPAY_KEY_ID` & `RAZORPAY_KEY_SECRET` — Optional Razorpay live/test keys (falls back to instant Sandbox Test Mode if omitted)
+- `DEFAULT_CONSULTATION_FEE` — Default fee in INR (default `300`)

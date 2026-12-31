@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import { LanguageToggle } from './LanguageToggle';
@@ -48,6 +49,9 @@ export function Header() {
           <a href="#faq" className="hover:text-ink transition-colors">
             {lang === 'hi' ? <span className="font-deva text-xs normal-case tracking-normal">{dict.nav.faq}</span> : dict.nav.faq}
           </a>
+          <Link href="/login" className="text-botanical hover:text-vermilion transition-colors">
+            {lang === 'hi' ? <span className="font-deva text-xs normal-case tracking-normal">पोर्टल</span> : 'Portal'}
+          </Link>
         </div>
 
         {/* Right Controls */}

@@ -1,0 +1,493 @@
+'use client';
+
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  AlertCircle,
+  CalendarPlus,
+  Loader2,
+  MessageSquare,
+  Stethoscope,
+  Video,
+  XCircle,
+} from 'lucide-react';
+import { toast } from 'sonner';
+import { PortalHeader } from '@/components/portal/PortalHeader';
+import { RazorpayCheckoutButton } from '@/components/portal/RazorpayCheckoutButton';
+import { PaymentBadge, StatusBadge } from '@/components/portal/StatusBadge';
+import { SYMPTOM_LABELS } from '@/lib/booking';
+import { formatDateDisplay, getIstDateISO, getIstNow, isSundayDate } from '@/lib/ist-time';
+import type { SessionKey, SymptomChipId } from '@/types';
+import type { ConsultationType, PortalAppointment, PublicUser } from '@/types/portal';
+
+const CARE_CHIPS: readonly SymptomChipId[] = [
+  'womens_health',
+  'child_health',
+  'general_medicine',
+  'ayurvedic_care',
+  'fever',
+  'stomach',
+  'bp_sugar',
+  'skin',
+];
+
+export default function PatientPortalPage() {
+  const router = useRouter();
+  const [user, setUser] = useState<PublicUser | null>(null);
+  const [storageMode, setStorageMode] = useState<'mongodb' | 'offline'>('offline');
+  const [fee, setFee] = useState(300);
+  const [appointments, setAppointments] = useState<PortalAppointment[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Booking form state
+  const [patientName, setPatientName] = useState('');
+  const [patientPhone, setPatientPhone] = useState('');
+  const [age, setAge] = useState('');
+  const [dateISO, setDateISO] = useState('');
+  const [todayISO, setTodayISO] = useState('');
+  const [session, setSession] = useState<SessionKey>('morning');
+  const [consultationType, setConsultationType] =
+    useState<ConsultationType>('IN_CLINIC');
+  const [symptoms, setSymptoms] = useState<SymptomChipId[]>(['womens_health']);
+  const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const loadData = useCallback(async () => {
+    try {
+      const meRes = await fetch('/api/auth/me', { cache: 'no-store' });
+      const meData = (await meRes.json()) as {
+        authenticated: boolean;
+        user: PublicUser | null;
+        storageMode: 'mongodb' | 'offline';
+        consultationFee: number;
+      };
+
+      if (!meData.authenticated || !meData.user) {
+        router.replace('/login');
+        return;
+      }
+
+      if (meData.user.role === 'doctor') {
+        router.replace('/doctor');
+        return;
+      }
+
+      setUser(meData.user);
+      setStorageMode(meData.storageMode);
+      setFee(meData.consultationFee);
+      setPatientName((prev) => prev || meData.user!.name);
+      setPatientPhone((prev) => prev || meData.user!.phone || '');
+
+      const apptRes = await fetch('/api/appointments', { cache: 'no-store' });
+      const apptData = (await apptRes.json()) as {
+        success: boolean;
+        appointments?: PortalAppointment[];
+      };
+      if (apptData.success && Array.isArray(apptData.appointments)) {
+        setAppointments(apptData.appointments);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [router]);
+
+  useEffect(() => {
+    const now = getIstNow();
+    const today = getIstDateISO(0, now);
+    const tomorrow = getIstDateISO(1, now);
+    setTodayISO(today);
+    setDateISO(isSundayDate(today) ? tomorrow : today);
+    loadData();
+  }, [loadData]);
+
+  const isSunday = Boolean(dateISO) && isSundayDate(dateISO);
+
+  const toggleSymptom = (id: SymptomChipId) => {
+    setSymptoms((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleBook = async (e: FormEvent) => {
+    e.preventDefault();
+    if (isSunday) return;
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patientName,
+          patientPhone,
+          age,
+          dateISO,
+          session,
+          consultationType,
+          symptoms,
+          notes,
+        }),
+      });
+      const data = (await res.json()) as {
+        success: boolean;
+        appointment?: PortalAppointment;
+        error?: string;
+      };
+      if (!res.ok || !data.success || !data.appointment) {
+        toast.error(data.error || 'Could not book appointment.');
+        return;
+      }
+
+      setAppointments((prev) => [data.appointment!, ...prev]);
+      setNotes('');
+      toast.success(`Booked! Ref: ${data.appointment.refId}`);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleCancel = async (id: string) => {
+    const res = await fetch(`/api/appointments/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'CANCELLED' }),
+    });
+    const data = (await res.json()) as {
+      success: boolean;
+      appointment?: PortalAppointment;
+      error?: string;
+    };
+    if (res.ok && data.success && data.appointment) {
+      setAppointments((prev) =>
+        prev.map((a) => (a.id === id ? data.appointment! : a))
+      );
+      toast.success('Appointment cancelled');
+    } else {
+      toast.error(data.error || 'Could not cancel.');
+    }
+  };
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-paper flex items-center justify-center">
+        <Loader2 className="w-6 h-6 animate-spin text-botanical" />
+      </main>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-paper pb-12">
+      <PortalHeader
+        user={user}
+        subtitle="Patient Portal"
+        storageMode={storageMode}
+      />
+
+      <main className="max-w-[1200px] mx-auto px-3 sm:px-4 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Left: Book New Appointment */}
+        <section className="lg:col-span-5">
+          <div className="bento-tile bg-white p-5 sm:p-6 space-y-5">
+            <div className="flex items-start justify-between gap-2 pb-4 border-b border-ink/15">
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-vermilion">
+                  BOOK APPOINTMENT
+                </p>
+                <h1 className="font-display text-2xl font-semibold text-ink">
+                  Schedule a Visit
+                </h1>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-botanical-mint border border-botanical/20 font-mono text-xs font-semibold text-botanical-dark whitespace-nowrap">
+                Fee: ₹{fee}
+              </span>
+            </div>
+
+            <form onSubmit={handleBook} className="space-y-4">
+              {/* Consultation Mode */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConsultationType('IN_CLINIC')}
+                  className={`min-h-[46px] px-3 py-2 rounded-xl border-[1.5px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                    consultationType === 'IN_CLINIC'
+                      ? 'bg-botanical text-ivory border-botanical'
+                      : 'bg-paper text-ink border-ink/15'
+                  }`}
+                >
+                  <Stethoscope className="w-4 h-4 shrink-0" />
+                  In-Clinic OPD
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConsultationType('ONLINE_VIDEO')}
+                  className={`min-h-[46px] px-3 py-2 rounded-xl border-[1.5px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                    consultationType === 'ONLINE_VIDEO'
+                      ? 'bg-botanical text-ivory border-botanical'
+                      : 'bg-paper text-ink border-ink/15'
+                  }`}
+                >
+                  <Video className="w-4 h-4 shrink-0" />
+                  Online Video
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="col-span-2">
+                  <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/65 mb-1">
+                    Patient Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={patientName}
+                    onChange={(e) => setPatientName(e.target.value)}
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm text-ink focus:outline-none focus:border-botanical"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/65 mb-1">
+                    Age
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={120}
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                    placeholder="32"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-paper border-[1.5px] border-ink/15 font-mono text-sm text-ink focus:outline-none focus:border-botanical"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/65 mb-1">
+                    Date *
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    min={todayISO || undefined}
+                    value={dateISO}
+                    onChange={(e) => setDateISO(e.target.value)}
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-paper border-[1.5px] border-ink/15 font-mono text-xs text-ink focus:outline-none focus:border-botanical"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/65 mb-1">
+                    Session *
+                  </label>
+                  <select
+                    value={session}
+                    onChange={(e) => setSession(e.target.value as SessionKey)}
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-paper border-[1.5px] border-ink/15 text-xs font-semibold text-ink focus:outline-none focus:border-botanical"
+                  >
+                    <option value="morning">Morning (10:00–14:00)</option>
+                    <option value="evening">Evening (18:00–19:00)</option>
+                  </select>
+                </div>
+              </div>
+
+              {isSunday && (
+                <div className="flex items-start gap-2 rounded-xl bg-vermilion/10 border border-vermilion px-3 py-2 text-xs font-medium text-ink">
+                  <AlertCircle className="w-4 h-4 text-vermilion shrink-0 mt-0.5" />
+                  Clinic is closed on Sundays — please choose Monday to Saturday.
+                </div>
+              )}
+
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/65 mb-1.5">
+                  Care Area / Symptoms
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {CARE_CHIPS.map((id) => {
+                    const active = symptoms.includes(id);
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => toggleSymptom(id)}
+                        className={`px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors ${
+                          active
+                            ? 'bg-botanical text-ivory border-botanical'
+                            : 'bg-paper text-ink/80 border-ink/15'
+                        }`}
+                      >
+                        {SYMPTOM_LABELS[id].en.split(' (')[0]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/65 mb-1">
+                  Notes (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Share symptoms or questions…"
+                  className="w-full px-3 py-2 rounded-xl bg-paper border-[1.5px] border-ink/15 text-sm text-ink focus:outline-none focus:border-botanical resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSunday || submitting}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[50px] rounded-2xl bg-botanical text-ivory font-semibold text-sm tactile-btn disabled:opacity-50 disabled:shadow-none"
+              >
+                {submitting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <CalendarPlus className="w-4 h-4" />
+                )}
+                <span>Book Appointment</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        {/* Right: My Appointments */}
+        <section className="lg:col-span-7 space-y-3.5">
+          <div className="bento-tile bg-botanical-mint p-5 flex items-center justify-between">
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-botanical">
+                MY APPOINTMENTS
+              </p>
+              <h2 className="font-display text-2xl font-semibold text-ink">
+                Welcome, {user?.name}
+              </h2>
+            </div>
+            <span className="font-display text-3xl font-semibold text-botanical tabular-nums">
+              {appointments.length}
+            </span>
+          </div>
+
+          {appointments.length === 0 ? (
+            <div className="bento-tile bg-white p-10 text-center space-y-2">
+              <p className="font-display text-xl font-semibold text-ink">
+                No appointments yet
+              </p>
+              <p className="text-sm text-ink/65">
+                Use the form on the left to book an in-clinic OPD or online video consultation.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {appointments.map((appt) => (
+                <article
+                  key={appt.id}
+                  className="bento-tile bg-white p-5 space-y-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-semibold text-vermilion">
+                          {appt.refId}
+                        </span>
+                        <StatusBadge status={appt.status} />
+                        <PaymentBadge status={appt.paymentStatus} />
+                        <span className="px-2 py-0.5 rounded-full bg-paper border border-ink/10 font-mono text-[10px] font-semibold text-ink/75 uppercase">
+                          {appt.consultationType === 'ONLINE_VIDEO'
+                            ? 'Video'
+                            : 'In-Clinic'}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl font-semibold text-ink">
+                        {appt.patientName}
+                        {appt.age ? (
+                          <span className="font-sans text-sm font-normal text-ink/60 ml-2">
+                            Age {appt.age}
+                          </span>
+                        ) : null}
+                      </h3>
+                    </div>
+
+                    <div className="text-left sm:text-right font-mono text-xs">
+                      <p className="font-semibold text-ink tabular-nums">
+                        {formatDateDisplay(appt.dateISO)}
+                      </p>
+                      <p className="text-ink/65">
+                        {appt.session === 'morning'
+                          ? 'Morning 10:00–14:00'
+                          : 'Evening 18:00–19:00'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {appt.symptoms.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {appt.symptoms.map((sym) => (
+                        <span
+                          key={sym}
+                          className="px-2.5 py-0.5 rounded-full bg-botanical-mint border border-botanical/15 text-botanical-dark text-[11px] font-medium"
+                        >
+                          {SYMPTOM_LABELS[sym]?.en ?? sym}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {appt.doctorNotes && (
+                    <div className="rounded-xl bg-paper border border-ink/10 p-3 text-xs text-ink/85">
+                      <span className="font-mono font-semibold uppercase tracking-wider text-botanical block mb-1">
+                        Doctor&apos;s Note
+                      </span>
+                      {appt.doctorNotes}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-ink/15">
+                    {appt.paymentStatus === 'UNPAID' &&
+                      appt.status !== 'CANCELLED' && (
+                        <RazorpayCheckoutButton
+                          appointment={appt}
+                          patientName={appt.patientName}
+                          onPaid={(updated) =>
+                            setAppointments((prev) =>
+                              prev.map((a) => (a.id === updated.id ? updated : a))
+                            )
+                          }
+                        />
+                      )}
+
+                    <Link
+                      href={`/meeting/${appt.id}`}
+                      className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-botanical-mint border border-botanical/25 text-botanical-dark text-xs font-semibold hover:bg-botanical hover:text-ivory transition-colors"
+                    >
+                      {appt.meetingLink ? (
+                        <>
+                          <Video className="w-3.5 h-3.5" />
+                          Join Video & Chat
+                        </>
+                      ) : (
+                        <>
+                          <MessageSquare className="w-3.5 h-3.5" />
+                          Open Chat
+                        </>
+                      )}
+                    </Link>
+
+                    {(appt.status === 'PENDING' || appt.status === 'CONFIRMED') && (
+                      <button
+                        type="button"
+                        onClick={() => handleCancel(appt.id)}
+                        className="inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-ink/15 text-vermilion-dark text-xs font-semibold hover:border-vermilion transition-colors ml-auto"
+                      >
+                        <XCircle className="w-3.5 h-3.5" />
+                        Cancel
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}

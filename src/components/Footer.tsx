@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { MapPin, Phone, Plus, Star } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import { CLINIC } from '@/lib/clinic-data';
@@ -97,9 +98,18 @@ export function Footer() {
 
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/55">
           <p className={lang === 'hi' ? 'font-deva' : ''}>{dict.footer.copyright}</p>
-          <p className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase">
-            B.A.M.S. • C.G.O. • C.C.H. • D. PHARMA
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/login"
+              className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
+            >
+              Patient & Doctor Portal
+            </Link>
+            <span aria-hidden="true">•</span>
+            <p className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase">
+              B.A.M.S. • C.G.O. • C.C.H. • D. PHARMA
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -237,13 +237,21 @@ export default function DeskPage() {
       <div className="max-w-5xl mx-auto space-y-4">
         <header className="bento-tile bg-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-botanical hover:underline"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              Public Site
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 mb-1">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-botanical hover:underline"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                Public Site
+              </Link>
+              <Link
+                href="/doctor"
+                className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-vermilion hover:underline"
+              >
+                Open Full Doctor Dashboard →
+              </Link>
+            </div>
             <h1 className="font-display text-3xl font-semibold text-ink tracking-tight">
               Appointment Requests
             </h1>

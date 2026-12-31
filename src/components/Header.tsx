@@ -49,6 +49,9 @@ export function Header() {
           <a href="#faq" className="hover:text-ink transition-colors">
             {lang === 'hi' ? <span className="font-deva text-xs normal-case tracking-normal">{dict.nav.faq}</span> : dict.nav.faq}
           </a>
+          <Link href="/guide" className="hover:text-botanical transition-colors">
+            {lang === 'hi' ? <span className="font-deva text-xs normal-case tracking-normal">गाइड</span> : 'Guide'}
+          </Link>
           <Link href="/login" className="text-botanical hover:text-vermilion transition-colors">
             {lang === 'hi' ? <span className="font-deva text-xs normal-case tracking-normal">पोर्टल</span> : 'Portal'}
           </Link>

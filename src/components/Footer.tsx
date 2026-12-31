@@ -100,6 +100,13 @@ export function Footer() {
           <p className={lang === 'hi' ? 'font-deva' : ''}>{dict.footer.copyright}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
+              href="/guide"
+              className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
+            >
+              How to Use Guide
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
               href="/login"
               className="font-mono text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B7E4D4] hover:text-ivory underline underline-offset-4"
             >

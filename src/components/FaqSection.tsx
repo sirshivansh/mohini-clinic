@@ -1,6 +1,7 @@
 'use client';
 
-import { Plus } from 'lucide-react';
+import Link from 'next/link';
+import { BookOpen, Plus } from 'lucide-react';
 import { useLang } from '@/context/LanguageContext';
 import { Reveal } from './Reveal';
 
@@ -29,6 +30,15 @@ export function FaqSection() {
             >
               {dict.faq.title}
             </h2>
+            <Link
+              href="/guide"
+              className="mt-2 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-botanical-mint border-[1.5px] border-botanical/30 text-botanical-dark text-xs font-semibold tactile-btn self-start"
+            >
+              <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className={lang === 'hi' ? 'font-deva text-sm leading-[1.4]' : 'font-mono uppercase tracking-wider text-[11px]'}>
+                {lang === 'hi' ? 'उपयोग गाइड पढ़ें' : 'How to Use Guide'}
+              </span>
+            </Link>
           </div>
 
           <div className="md:col-span-8 flex flex-col gap-3">

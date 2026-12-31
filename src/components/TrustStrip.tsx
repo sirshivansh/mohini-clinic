@@ -1,0 +1,75 @@
+'use client';
+
+import { Award, HeartHandshake, Star, CalendarCheck2 } from 'lucide-react';
+import { useLang } from '@/context/LanguageContext';
+import { Reveal } from './Reveal';
+
+const TRUST_ICONS = [Award, Star, HeartHandshake, CalendarCheck2] as const;
+
+export function TrustStrip() {
+  const { lang, dict } = useLang();
+
+  return (
+    <section className="max-w-[1200px] mx-auto px-3 sm:px-4 pt-3.5 sm:pt-4">
+      <Reveal>
+        <div className="bento-tile bg-ink text-ivory p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-ivory/15">
+            <p
+              className={`font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#86E6C6] ${
+                lang === 'hi' ? 'font-deva text-xs tracking-normal normal-case' : ''
+              }`}
+            >
+              {dict.trust.eyebrow}
+            </p>
+            <p
+              className={`text-xs sm:text-sm text-ivory/75 max-w-xl ${
+                lang === 'hi' ? 'devanagari-safe !leading-[1.65]' : 'leading-snug'
+              }`}
+            >
+              {dict.trust.note}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {dict.trust.items.map((item, idx) => {
+              const Icon = TRUST_ICONS[idx] ?? Award;
+              return (
+                <div
+                  key={item.label}
+                  className="rounded-2xl bg-ivory/[0.06] border border-ivory/12 p-3.5 sm:p-4 flex flex-col justify-between gap-2 min-w-0"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-display text-2xl sm:text-3xl font-semibold text-ivory leading-none tracking-tight tabular-nums ${
+                        lang === 'hi' && idx >= 2 ? '!font-deva text-xl sm:text-2xl' : ''
+                      }`}
+                    >
+                      {item.value}
+                    </span>
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        idx === 1
+                          ? 'text-vermilion fill-vermilion'
+                          : idx === 2
+                            ? 'text-[#86E6C6]'
+                            : 'text-ivory/65'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p
+                    className={`text-xs text-ivory/75 ${
+                      lang === 'hi' ? 'font-deva leading-[1.55]' : 'leading-snug'
+                    }`}
+                  >
+                    {item.label}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

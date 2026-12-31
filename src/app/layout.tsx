@@ -45,7 +45,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Mohini Clinic — Dr. Sangita Mishra | Jaunpur',
   description:
-    'Mohini Clinic by Dr. Sangita Mishra (25 years experience; B.A.M.S., C.C.H., C.G.O., D. Pharma) on Mirzapur Road, Ruhatta, Jaunpur. Women’s health, child health, general & Ayurvedic outpatient care.',
+    'Mohini Clinic by Dr. Sangita Mishra (25+ years experience; B.A.M.S., C.C.H., C.G.O., D. Pharma) on Mirzapur Road, Ruhatta, Jaunpur. Trusted by families with positive patient response.',
   metadataBase: new URL('https://mohiniclinic.in'),
   openGraph: {
     title: 'Mohini Clinic — Dr. Sangita Mishra | Jaunpur',

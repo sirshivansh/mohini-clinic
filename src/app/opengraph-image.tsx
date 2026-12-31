@@ -90,7 +90,7 @@ export default function OpenGraphImage() {
                 opacity: 0.78,
               }}
             >
-              B.A.M.S. • C.G.O. • C.C.H. • D. Pharma • 25 Years Experience
+              B.A.M.S. • C.G.O. • C.C.H. • D. Pharma • 25+ Years Experience
             </div>
           </div>
 

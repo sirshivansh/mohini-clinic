@@ -31,7 +31,7 @@ export function LanguageToggle() {
           <motion.span
             layoutId="lang-pill"
             transition={spring}
-            className="absolute inset-0 rounded-full bg-ink -z-10"
+            className="absolute inset-0 rounded-full bg-botanical -z-10"
           />
         )}
         EN
@@ -50,7 +50,7 @@ export function LanguageToggle() {
           <motion.span
             layoutId="lang-pill"
             transition={spring}
-            className="absolute inset-0 rounded-full bg-ink -z-10"
+            className="absolute inset-0 rounded-full bg-botanical -z-10"
           />
         )}
         हिंदी

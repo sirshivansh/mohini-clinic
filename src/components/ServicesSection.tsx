@@ -61,7 +61,7 @@ export function ServicesSection() {
                   ? 'md:col-span-5 bg-white'
                   : idx === 2
                     ? 'md:col-span-5 bg-white'
-                    : 'md:col-span-7 bg-ink text-ivory';
+                    : 'md:col-span-7 bg-botanical text-ivory';
             const isDark = idx === 3;
             const chipId = card.id as SymptomChipId;
 
@@ -85,7 +85,7 @@ export function ServicesSection() {
                     <span
                       className={`w-10 h-10 rounded-xl border-[1.5px] flex items-center justify-center shrink-0 ${
                         isDark
-                          ? 'bg-botanical text-ivory border-ivory/25'
+                          ? 'bg-ivory/15 text-[#B7E4D4] border-ivory/25'
                           : 'bg-white text-botanical border-ink/20'
                       }`}
                       aria-hidden="true"

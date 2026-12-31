@@ -160,10 +160,10 @@ export default function DeskPage() {
               : { x: 0 }
           }
           transition={{ duration: 0.35 }}
-          className="w-full max-w-sm bg-white border-[1.5px] border-ink rounded-[24px] p-7 shadow-[5px_5px_0px_#111413] space-y-6"
+          className="w-full max-w-sm bg-white border-[1.5px] border-botanical-dark rounded-[24px] p-7 shadow-[5px_5px_0px_#0B4F4A] space-y-6"
         >
           <div className="text-center space-y-2.5">
-            <span className="mx-auto w-12 h-12 rounded-2xl bg-ink text-ivory flex items-center justify-center">
+            <span className="mx-auto w-12 h-12 rounded-2xl bg-botanical text-ivory flex items-center justify-center">
               <Lock className="w-5 h-5" aria-hidden="true" />
             </span>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-vermilion font-semibold">
@@ -270,7 +270,7 @@ export default function DeskPage() {
             <button
               type="button"
               onClick={handleLock}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-ink text-ivory text-xs font-mono uppercase tracking-wider font-semibold tactile-btn"
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-botanical text-ivory text-xs font-mono uppercase tracking-wider font-semibold tactile-btn"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               Lock

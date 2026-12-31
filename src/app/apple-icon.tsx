@@ -14,7 +14,7 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#111413',
+          backgroundColor: '#0B4F4A',
           padding: '22px',
         }}
       >
@@ -25,9 +25,9 @@ export default function AppleIcon() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: '#D9532F',
+            backgroundColor: '#C96A3B',
             borderRadius: '36px',
-            color: '#FAF9F5',
+            color: '#FAF8F5',
             fontSize: '110px',
             fontWeight: 800,
             lineHeight: 1,

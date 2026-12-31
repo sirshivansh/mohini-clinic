@@ -13,7 +13,7 @@ export default function OpenGraphImage() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          backgroundColor: '#F3F2EC',
+          backgroundColor: '#F7F5F0',
           padding: '36px',
           gap: '24px',
           fontFamily: 'sans-serif',
@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
             flexDirection: 'column',
             justifyContent: 'space-between',
             backgroundColor: '#FFFFFF',
-            border: '3px solid #111413',
+            border: '3px solid #0B4F4A',
             borderRadius: '28px',
             padding: '48px',
           }}
@@ -38,9 +38,9 @@ export default function OpenGraphImage() {
                 width: '48px',
                 height: '48px',
                 borderRadius: '12px',
-                backgroundColor: '#D9532F',
-                border: '2px solid #111413',
-                color: '#FAF9F5',
+                backgroundColor: '#C96A3B',
+                border: '2px solid #083B37',
+                color: '#FAF8F5',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
                 fontSize: '20px',
                 fontWeight: 700,
                 letterSpacing: '0.12em',
-                color: '#111413',
+                color: '#132624',
               }}
             >
               JAUNPUR, UP • FAMILY CLINIC
@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
               style={{
                 fontSize: '78px',
                 fontWeight: 700,
-                color: '#111413',
+                color: '#0B4F4A',
                 lineHeight: 1.02,
                 fontFamily: 'serif',
               }}
@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
               style={{
                 fontSize: '34px',
                 fontWeight: 600,
-                color: '#0E6B58',
+                color: '#C96A3B',
               }}
             >
               Dr. Sangita Mishra
@@ -86,8 +86,8 @@ export default function OpenGraphImage() {
             <div
               style={{
                 fontSize: '20px',
-                color: '#111413',
-                opacity: 0.78,
+                color: '#132624',
+                opacity: 0.8,
               }}
             >
               B.A.M.S. • C.G.O. • C.C.H. • D. Pharma • 25+ Years Experience
@@ -97,8 +97,8 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: '19px',
-              color: '#111413',
-              borderTop: '2px solid rgba(17,20,19,0.14)',
+              color: '#132624',
+              borderTop: '2px solid rgba(11,79,74,0.16)',
               paddingTop: '20px',
             }}
           >
@@ -106,7 +106,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Right Obsidian Anchor Column */}
+        {/* Right Deep Emerald Anchor Column */}
         <div
           style={{
             flex: 4,
@@ -121,8 +121,8 @@ export default function OpenGraphImage() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              backgroundColor: '#111413',
-              color: '#FAF9F5',
+              backgroundColor: '#0B4F4A',
+              color: '#FAF8F5',
               borderRadius: '28px',
               padding: '36px',
             }}
@@ -132,17 +132,17 @@ export default function OpenGraphImage() {
                 width="26"
                 height="26"
                 viewBox="0 0 24 24"
-                fill="#D9532F"
+                fill="#C96A3B"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
               <span style={{ fontSize: '30px', fontWeight: 700 }}>5.0</span>
-              <span style={{ fontSize: '18px', opacity: 0.7 }}>Google Maps</span>
+              <span style={{ fontSize: '18px', opacity: 0.78 }}>Google Maps</span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ fontSize: '18px', color: '#86E6C6', fontWeight: 600 }}>
+              <div style={{ fontSize: '18px', color: '#B7E4D4', fontWeight: 600 }}>
                 OPD • MON – SAT
               </div>
               <div style={{ fontSize: '26px', fontWeight: 700 }}>
@@ -151,7 +151,7 @@ export default function OpenGraphImage() {
               <div style={{ fontSize: '26px', fontWeight: 700 }}>
                 18:00 – 19:00
               </div>
-              <div style={{ fontSize: '16px', color: '#FFB4A0', marginTop: '6px' }}>
+              <div style={{ fontSize: '16px', color: '#F5B89A', marginTop: '6px' }}>
                 SUNDAY CLOSED
               </div>
             </div>
@@ -163,17 +163,17 @@ export default function OpenGraphImage() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
-              backgroundColor: '#DDF3EB',
-              border: '3px solid #111413',
+              backgroundColor: '#E4F2EC',
+              border: '3px solid #0B4F4A',
               borderRadius: '28px',
               padding: '28px 36px',
               gap: '6px',
             }}
           >
-            <div style={{ fontSize: '16px', color: '#0A5243', fontWeight: 700 }}>
+            <div style={{ fontSize: '16px', color: '#0B4F4A', fontWeight: 700 }}>
               CALL & WHATSAPP
             </div>
-            <div style={{ fontSize: '28px', color: '#111413', fontWeight: 700 }}>
+            <div style={{ fontSize: '28px', color: '#132624', fontWeight: 700 }}>
               +91 96486 56667
             </div>
           </div>

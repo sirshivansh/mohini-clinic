@@ -106,7 +106,7 @@ export function ClinicStatusPill() {
       aria-live="polite"
       data-testid="clinic-status-pill"
       data-status-code={status?.code ?? 'LOADING'}
-      className="bento-tile bg-ink text-ivory p-5 sm:p-6 flex flex-col justify-between gap-5 h-full"
+      className="bento-tile bg-botanical text-ivory p-5 sm:p-6 flex flex-col justify-between gap-5 h-full"
     >
       {/* Top Row: Eyebrow + Status Dot */}
       <div className="flex items-center justify-between gap-2">
@@ -114,7 +114,7 @@ export function ClinicStatusPill() {
           {dict.hero.opdEyebrow}
         </span>
 
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ivory/10 border border-ivory/15 font-mono text-[10px] font-semibold uppercase tracking-wider text-ivory">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ivory/15 border border-ivory/20 font-mono text-[10px] font-semibold uppercase tracking-wider text-ivory">
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             {isOpen && !prefersReduced && (
               <motion.span
@@ -176,21 +176,21 @@ export function ClinicStatusPill() {
 
       {/* Visual OPD Timeline Bar */}
       <div className="space-y-3 pt-4 border-t border-ivory/15">
-        <div className="relative h-2.5 rounded-full bg-ivory/10 overflow-visible">
+        <div className="relative h-2.5 rounded-full bg-ivory/15 overflow-visible">
           <div
             aria-hidden="true"
-            className="absolute inset-y-0 rounded-full bg-[#3DD9A6]/80"
+            className="absolute inset-y-0 rounded-full bg-[#8CE0BF]"
             style={{ left: `${morningLeft}%`, width: `${morningWidth}%` }}
           />
           <div
             aria-hidden="true"
-            className="absolute inset-y-0 rounded-full bg-botanical"
+            className="absolute inset-y-0 rounded-full bg-[#53BE96]"
             style={{ left: `${eveningLeft}%`, width: `${eveningWidth}%` }}
           />
           {markerLeft !== null && ist?.dayIndex !== 0 && (
             <span
               aria-hidden="true"
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-vermilion border-2 border-ink"
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-vermilion border-2 border-botanical"
               style={{ left: `${markerLeft}%` }}
             />
           )}
@@ -223,7 +223,7 @@ export function ClinicStatusPill() {
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-vermilion/20 border border-vermilion/45 text-[#FFB4A0] font-mono text-[10px] font-semibold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-vermilion/25 border border-vermilion/55 text-[#FFE1D4] font-mono text-[10px] font-semibold uppercase tracking-wider">
             {dict.hero.sundayClosedBadge}
           </span>
           <a

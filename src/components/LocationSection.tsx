@@ -74,7 +74,7 @@ export function LocationSection() {
             className="md:col-span-7 bento-tile bg-botanical-mint overflow-hidden relative min-h-[300px] md:min-h-[420px] flex items-center justify-center order-2 md:order-1"
           >
             {/* Floating Monospace Coordinates Pill */}
-            <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-ivory border border-ivory/15 font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider">
+            <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-botanical text-ivory border border-ivory/20 font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-vermilion shrink-0" aria-hidden="true" />
               <span>25.7405° N, 82.6778° E</span>
             </div>
@@ -90,7 +90,7 @@ export function LocationSection() {
             ) : (
               <div className="flex flex-col items-center justify-center text-center p-8 gap-3">
                 <span
-                  className="w-12 h-12 rounded-2xl bg-ink text-ivory flex items-center justify-center"
+                  className="w-12 h-12 rounded-2xl bg-botanical text-ivory flex items-center justify-center"
                   aria-hidden="true"
                 >
                   <MapPin className="w-6 h-6" />

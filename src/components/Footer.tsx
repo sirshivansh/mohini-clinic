@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="max-w-[1200px] mx-auto px-3 sm:px-4 pt-3.5 sm:pt-4 pb-28 md:pb-6">
-      <div className="bento-tile bg-ink text-ivory p-6 sm:p-8">
+      <div className="bento-tile bg-botanical text-ivory p-6 sm:p-8">
         <div className="grid md:grid-cols-12 gap-7 pb-6 border-b border-ivory/15">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-2.5">

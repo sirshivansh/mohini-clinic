@@ -252,8 +252,8 @@ export function BookingForm() {
             data-testid="date-today-btn"
             className={`min-h-[46px] px-3 py-2 rounded-xl border-[1.5px] text-sm font-semibold transition-colors ${
               dateISO === todayISO
-                ? 'bg-ink text-ivory border-ink'
-                : 'bg-white text-ink border-ink/15 hover:border-ink/45'
+                ? 'bg-botanical text-ivory border-botanical'
+                : 'bg-white text-ink border-ink/15 hover:border-botanical/50'
             } ${lang === 'hi' ? 'font-deva' : ''}`}
           >
             {dict.booking.today}
@@ -265,8 +265,8 @@ export function BookingForm() {
             data-testid="date-tomorrow-btn"
             className={`min-h-[46px] px-3 py-2 rounded-xl border-[1.5px] text-sm font-semibold transition-colors ${
               dateISO === tomorrowISO
-                ? 'bg-ink text-ivory border-ink'
-                : 'bg-white text-ink border-ink/15 hover:border-ink/45'
+                ? 'bg-botanical text-ivory border-botanical'
+                : 'bg-white text-ink border-ink/15 hover:border-botanical/50'
             } ${lang === 'hi' ? 'font-deva' : ''}`}
           >
             {dict.booking.tomorrow}
@@ -414,8 +414,8 @@ export function BookingForm() {
                 onClick={() => toggleSymptom(chipId)}
                 className={`min-h-[38px] px-3 py-1.5 rounded-full border-[1.5px] text-xs font-semibold transition-colors ${
                   active
-                    ? 'bg-ink text-ivory border-ink'
-                    : 'bg-white text-ink/85 border-ink/15 hover:border-ink/45'
+                    ? 'bg-botanical text-ivory border-botanical'
+                    : 'bg-white text-ink/85 border-ink/15 hover:border-botanical/50'
                 } ${lang === 'hi' ? 'font-deva leading-[1.55]' : ''}`}
               >
                 {dict.booking.chips[chipId]}

@@ -18,7 +18,7 @@ export function MobileDock() {
       className="md:hidden fixed inset-x-3 z-40"
       style={{ bottom: 'calc(0.5rem + env(safe-area-inset-bottom))' }}
     >
-      <div className="bg-ink text-ivory border-[1.5px] border-ink rounded-2xl p-1 shadow-dock grid grid-cols-4 gap-1">
+      <div className="bg-botanical text-ivory border-[1.5px] border-botanical-dark rounded-2xl p-1 shadow-dock grid grid-cols-4 gap-1">
         <a
           href={`tel:${CLINIC.phoneRaw}`}
           className="flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-1 rounded-xl hover:bg-ivory/10 active:scale-95 transition-transform min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#86E6C6]"

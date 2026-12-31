@@ -66,7 +66,7 @@ export function BookingSheet() {
                   ? { duration: 0 }
                   : { type: 'spring', damping: 28, stiffness: 320 }
               }
-              className="relative w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden rounded-[24px] bg-paper border-[1.5px] border-ink shadow-[6px_6px_0px_#111413]"
+              className="relative w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden rounded-[24px] bg-paper border-[1.5px] border-botanical-dark shadow-[6px_6px_0px_#0B4F4A]"
             >
               <div className="flex items-start justify-between gap-4 px-6 sm:px-7 pt-6 pb-4 border-b border-ink/15 shrink-0">
                 <div className="space-y-1">

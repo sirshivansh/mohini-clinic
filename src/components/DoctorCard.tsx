@@ -45,7 +45,7 @@ export function DoctorCard() {
             backgroundSize: '14px 14px',
           }}
         >
-          <div className="w-28 h-28 rounded-full bg-ink text-ivory border-2 border-vermilion flex items-center justify-center mb-10">
+          <div className="w-28 h-28 rounded-full bg-botanical text-ivory border-2 border-vermilion flex items-center justify-center mb-10">
             <span className="font-display text-6xl font-semibold leading-none select-none">
               S
             </span>
@@ -54,7 +54,7 @@ export function DoctorCard() {
       )}
 
       {/* Top Left: 25 Years Experience Badge */}
-      <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/95 backdrop-blur-sm border-[1.5px] border-ivory/25 text-ivory font-mono text-[10px] sm:text-[11px] font-semibold shadow-tactile-sm">
+      <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-botanical/95 backdrop-blur-sm border-[1.5px] border-ivory/25 text-ivory font-mono text-[10px] sm:text-[11px] font-semibold shadow-tactile-sm">
         <Award className="w-3.5 h-3.5 text-[#86E6C6] shrink-0" aria-hidden="true" />
         <span className={lang === 'hi' ? 'font-deva text-[11px] leading-none' : 'tracking-wider'}>
           {dict.hero.experienceBadge}
@@ -78,8 +78,8 @@ export function DoctorCard() {
         </span>
       </a>
 
-      {/* Frosted / Dark Editorial Bottom Caption Bar */}
-      <div className="absolute inset-x-0 bottom-0 bg-ink/90 backdrop-blur-md text-ivory p-4 sm:p-5 border-t border-ivory/15">
+      {/* Frosted / Deep Emerald Editorial Bottom Caption Bar */}
+      <div className="absolute inset-x-0 bottom-0 bg-botanical/92 backdrop-blur-md text-ivory p-4 sm:p-5 border-t border-ivory/15">
         <p
           className={`font-display text-xl sm:text-2xl font-semibold text-ivory leading-tight ${
             lang === 'hi' ? 'devanagari-safe !font-deva !leading-[1.45]' : ''

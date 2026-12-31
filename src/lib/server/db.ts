@@ -586,6 +586,17 @@ export async function linkPhoneToUser(
   return toPublicUser(doc);
 }
 
+export async function findDoctorAccount(): Promise<PublicUser | null> {
+  const mongo = await getMongo();
+  if (mongo) {
+    const doc = await UserModel.findOne({ role: 'doctor' }).lean();
+    return doc ? toPublicUser(mapUserDoc(doc)) : null;
+  }
+  const db = await getLocalDb();
+  const doc = db.users.find((u) => u.role === 'doctor');
+  return doc ? toPublicUser(doc) : null;
+}
+
 export async function getDoctorFee(): Promise<number> {
   const env = getEnv();
   const mongo = await getMongo();

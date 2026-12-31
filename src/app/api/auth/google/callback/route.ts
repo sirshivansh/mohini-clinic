@@ -6,7 +6,11 @@ import {
   hashPassword,
   signSessionToken,
 } from '@/lib/server/auth';
-import { createUser, findUserByEmail } from '@/lib/server/db';
+import {
+  createUser,
+  findDoctorAccount,
+  findUserByEmail,
+} from '@/lib/server/db';
 import { getEnv, isGoogleConfigured } from '@/lib/server/env';
 
 export const dynamic = 'force-dynamic';
@@ -67,33 +71,52 @@ export async function GET(req: Request) {
       email_verified?: boolean;
     };
 
-    if (!profile.email || profile.email_verified === false) {
+    if (!profile.email || profile.email_verified !== true) {
       return failRedirect('google_email_unverified');
     }
 
-    const existing = await findUserByEmail(profile.email);
-    let publicUser;
+    const emailNormalized = profile.email.trim().toLowerCase();
+    const isDoctorGoogleAccount =
+      env.doctorGoogleEmails.includes(emailNormalized);
 
-    if (existing) {
-      publicUser = {
-        id: existing.id,
-        name: existing.name,
-        email: existing.email,
-        phone: existing.phone,
-        phoneNormalized: existing.phoneNormalized,
-        role: existing.role,
-        consultationFee: existing.consultationFee,
-        createdAt: existing.createdAt,
-      };
+    let publicUser = null;
+
+    if (isDoctorGoogleAccount) {
+      // Sign verified clinic doctor Google accounts directly into the primary doctor account
+      publicUser = await findDoctorAccount();
+      if (!publicUser) {
+        const randomSecret = crypto.randomBytes(24).toString('hex');
+        const passwordHash = await hashPassword(randomSecret);
+        publicUser = await createUser({
+          name: profile.name?.trim() || 'Dr. Sangita Mishra',
+          email: emailNormalized,
+          passwordHash,
+          role: 'doctor',
+        });
+      }
     } else {
-      const randomSecret = crypto.randomBytes(24).toString('hex');
-      const passwordHash = await hashPassword(randomSecret);
-      publicUser = await createUser({
-        name: profile.name?.trim() || profile.email.split('@')[0],
-        email: profile.email,
-        passwordHash,
-        role: 'patient',
-      });
+      const existing = await findUserByEmail(emailNormalized);
+      if (existing) {
+        publicUser = {
+          id: existing.id,
+          name: existing.name,
+          email: existing.email,
+          phone: existing.phone,
+          phoneNormalized: existing.phoneNormalized,
+          role: existing.role,
+          consultationFee: existing.consultationFee,
+          createdAt: existing.createdAt,
+        };
+      } else {
+        const randomSecret = crypto.randomBytes(24).toString('hex');
+        const passwordHash = await hashPassword(randomSecret);
+        publicUser = await createUser({
+          name: profile.name?.trim() || emailNormalized.split('@')[0],
+          email: emailNormalized,
+          passwordHash,
+          role: 'patient',
+        });
+      }
     }
 
     const sessionToken = await signSessionToken(publicUser);

@@ -22,6 +22,17 @@ export function getEnv() {
     doctorEmail: (
       process.env.DOCTOR_EMAIL?.trim() || 'doctor@mohiniclinic.in'
     ).toLowerCase(),
+    doctorGoogleEmails: Array.from(
+      new Set(
+        [
+          'sangita1972mishra@gmail.com',
+          ...(process.env.DOCTOR_GOOGLE_EMAILS?.split(',') ?? []),
+          process.env.DOCTOR_EMAIL?.trim() || '',
+        ]
+          .map((e) => e.trim().toLowerCase())
+          .filter(Boolean)
+      )
+    ),
     doctorPassword: process.env.DOCTOR_PASSWORD?.trim() || 'mohini123',
     defaultConsultationFee:
       Number.isFinite(defaultFeeRaw) && defaultFeeRaw >= 0 ? defaultFeeRaw : 300,
